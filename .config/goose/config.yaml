@@ -1,0 +1,30 @@
+GOOSE_MODEL: us.anthropic.claude-3-7-sonnet-20250219-v1:0
+GOOSE_PROVIDER: bedrock
+extensions:
+  computercontroller:
+    enabled: true
+    name: computercontroller
+    timeout: 300
+    type: builtin
+  developer:
+    enabled: true
+    name: developer
+    timeout: 300
+    type: builtin
+  jetbrains:
+    enabled: true
+    name: jetbrains
+    timeout: 300
+    type: builtin
+  ktown4u-db:
+    args:
+      - jdbc@quarkiverse/quarkus-mcp-servers
+      - jdbc:mariadb://***REMOVED-HOST***:3306/hmmall
+      - -ubedrock
+      - -p***REMOVED***
+    cmd: jbang
+    enabled: true
+    envs: {}
+    name: ktown4u_db
+    timeout: null
+    type: stdio
