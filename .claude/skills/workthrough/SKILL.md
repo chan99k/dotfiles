@@ -45,7 +45,7 @@ Filename: search-term based, Korean allowed (e.g. `ops-console-배치-최적화.
   slots. Date-code names (`YYMMDD-SCOPE-NN-...`) are forbidden by the vault rules (신볼트 규약
   2026-09-07). Date, project, doc type, status live in frontmatter (`created`, `project`,
   `tags: [.., workthrough]`, `status`), not in the filename or the H1 title.
-Save path: {OBSIDIAN_VAULT}/raw/inbox/ (= /Users/chan99/vault/raw/inbox). Flat, no
+Save path: {OBSIDIAN_VAULT}/raw/inbox/ (= /Users/chan99/chan99k-workspace/vault/raw/inbox). Flat, no
   project/topic folder chain — folders mean tier in this vault, never subject.
   The subject axis is frontmatter `project:`.
 

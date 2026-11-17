@@ -3,7 +3,7 @@
 When I ask you to create a workthrough file (개정 2026-09-07: 신볼트 규약에 정합):
 
 Where:
-* directory: `{OBSIDIAN_VAULT}/raw/inbox` (= /Users/chan99/vault/raw/inbox)
+* directory: `{OBSIDIAN_VAULT}/raw/inbox` (= /Users/chan99/chan99k-workspace/vault/raw/inbox)
 
 Naming:
 - 검색어 기반 파일명. "어 이런거 있지 않았나" 할 때 떠오르는 단어를 그대로 넣는다
@@ -202,8 +202,8 @@ consults macOS LaunchServices.
 <path_constants>
 Frequently used paths — reference these instead of hardcoding full paths:
 
-- **OBSIDIAN_VAULT**: `/Users/chan99/vault` - "옵시디언 볼트"는 항상 여기를 가리킨다.
-  ZenNotes(`zn`)와 Obsidian이 공유하는 정본. 폴더 규약은 `{OBSIDIAN_VAULT}/CLAUDE.md` 가 갖는다
+- **OBSIDIAN_VAULT**: `/Users/chan99/chan99k-workspace/vault` - "옵시디언 볼트"는 항상 여기를 가리킨다.
+  정본(2026-11-17 경로 변경). 폴더 규약은 `{OBSIDIAN_VAULT}/CLAUDE.md` 가 갖는다
   (`raw/` 미검증, `knowledge/` 검증 통과, `maps/` MOC, `data/` metric 원본, `scripts/`)
 - **OBSIDIAN_INBOX**: `{OBSIDIAN_VAULT}/raw/inbox`
 - **LEGACY_VAULT**: `/Users/chan99/chan99k-workspace/chan99k's vault` - 구볼트.

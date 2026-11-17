@@ -79,7 +79,7 @@ persona review. That triggers the existing `persona-review` skill. Do NOT re-imp
 ```
 {OBSIDIAN_VAULT}/raw/inbox/
 ```
-This is `/Users/chan99/vault/raw/inbox` under the vault convention of 2026-09-07.
+This is `/Users/chan99/chan99k-workspace/vault/raw/inbox` under the vault convention of 2026-09-07.
 The old vault path `01-Projects/...` is retired.
 
 - Flat. No project or topic folder chain. Folders in this vault mean tier (raw vs knowledge),
