@@ -38,7 +38,7 @@ color: orange
 **쓰는 곳은 신볼트 하나뿐이다.**
 
 ```
-신볼트   /Users/chan99/vault          ZenNotes MCP 가 물고 있는 유일한 볼트. root 모드
+신볼트   /Users/chan99/chan99k-workspace/vault   ZenNotes MCP 가 물고 있는 유일한 볼트. root 모드
          raw/research/                  당신의 1차 입력 (현재 비어 있을 수 있다)
          raw/digests/                   보류 대상의 자리
          knowledge/                     승격 목적지. 평평하다 — 주제 폴더를 만들지 않는다
