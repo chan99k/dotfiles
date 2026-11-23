@@ -224,9 +224,6 @@ function y() {
 # secret masking 용 alias
 alias masking='sed "s/=.*/=****/"'
 
-# yt-dlp: use security wrapper (blocks --exec, --netrc-cmd, --ignore-config)
-alias yt-dlp='~/.local/bin/yt-dlp-safe'
-
 # python: use Homebrew python3/pip3 as default
 alias python='python3'
 alias pip='pip3'
