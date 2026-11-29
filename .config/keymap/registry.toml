@@ -1,0 +1,86 @@
+# 단축키 대장. 사람이 고친다. 검사: python3 -I ~/dotfiles/.local/bin/keys-check.py
+#
+# 앱의 전역 hotkey 와 herdr prefix 만 적는다. 앱 안의 key 는 적지 않는다.
+# macOS 시스템 단축키는 검사기가 설정에서 전부 읽으므로 적지 않는다.
+#   source = "auto"    설정에서 읽어 대조한다
+#   source = "manual"  읽을 수 있는 파일이 없어 기록만 한다. combo 가 비면 아직 모름
+# 겹칠 때의 우선순위 (261129): macOS 기본 기능 > IntelliJ, Raycast.
+# IntelliJ 와 Raycast 가 겹치면 IntelliJ. cmd+space 는 직접 정한 예외로 Raycast 가 쓴다.
+# 직접 정하는 전역 hotkey 는 Hyper(ctrl+opt+shift+cmd) 를 쓴다.
+# 일부러 다른 조합을 쓰면 그 행에 allow_non_hyper = "이유" 를 적는다. 이유가 비면 계속 알린다.
+# 공개 저장소에 올라가는 파일이다. key 와 앱 이름만 적는다.
+
+# --- 터미널 --------------------------------------------------------------
+[[key]]
+owner = "herdr"
+combo = "ctrl+b"
+what = "prefix"
+source = "auto"
+
+# --- 손으로 기록 ----------------------------------------------------------
+[[key]]
+owner = "Raycast"
+combo = "cmd+space"
+what = "Raycast 열기"
+source = "manual"
+allow_non_hyper = "Spotlight 자리를 이어받는 런처 key"
+
+[[key]]
+owner = "Raycast"
+combo = "ctrl+opt+shift+cmd+d"
+what = "Dia 열기"
+source = "manual"
+
+[[key]]
+owner = "Raycast"
+combo = "ctrl+opt+shift+cmd+e"
+what = "ego lite 열기"
+source = "manual"
+
+[[key]]
+owner = "Raycast"
+combo = "ctrl+opt+shift+cmd+h"
+what = "Herdr 열기"
+source = "manual"
+
+[[key]]
+owner = "Raycast"
+combo = "ctrl+opt+shift+cmd+i"
+what = "IntelliJ IDEA 열기"
+source = "manual"
+
+[[key]]
+owner = "Raycast"
+combo = "ctrl+opt+shift+cmd+n"
+what = "NotebookLM 열기"
+source = "manual"
+
+[[key]]
+owner = "Raycast"
+combo = "ctrl+opt+shift+cmd+s"
+what = "Slack 열기"
+source = "manual"
+
+[[key]]
+owner = "Raycast"
+combo = "ctrl+opt+shift+cmd+p"
+what = "Start New Session"
+source = "manual"
+
+[[key]]
+owner = "Raycast"
+combo = "ctrl+opt+shift+cmd+a"
+what = "Summarize"
+source = "manual"
+
+[[key]]
+owner = "Raycast"
+combo = "ctrl+opt+shift+cmd+space"
+what = "Obsidian Search Note"
+source = "manual"
+
+[[key]]
+owner = "Raycast"
+combo = "ctrl+opt+shift+cmd+]"
+what = "Dia 탭을 ego lite 로 보내기"
+source = "manual"
