@@ -39,20 +39,17 @@ brew bundle cleanup --force
 
 - **Shell Configuration**: `.zshrc`, `.zprofile`, `.zshenv` - ZSH shell setup with Oh-My-Zsh and Powerlevel10k
 - **Terminal Emulators**:
-  - `.wezterm.lua` - WezTerm terminal configuration
   - `.config/ghostty/` - Ghostty terminal settings
-  - `.config/alacritty/` - Alacritty terminal configuration
 - **Editors**:
   - `.vimrc`, `.vimrc.after` - Vim configuration
   - `.ideavimrc` - IntelliJ Vim plugin settings
-  - `.config/zed/` - Zed editor configuration
 - **Window Management**:
-  - `.config/aerospace/` - AeroSpace tiling window manager
-  - `.config/yabai/`, `.config/skhd/` - Yabai and SKHD for window management
-  - `.hammerspoon/` - Hammerspoon automation scripts
-  - `RectangleConfig.json` - Rectangle window manager settings
-- **Status Bar**: `.config/sketchybar/` - Custom macOS status bar with plugins and themes
-- **Input Management**: `.config/karabiner/` - Karabiner-Elements key remapping
+  - `.config/yabai/` - Yabai window manager (not installed on this machine)
+- **Status Bar**: `.config/sketchybar/` - Custom macOS status bar with plugins and themes (not installed on this machine)
+- **Keyboard Shortcuts**:
+  - `.config/keymap/registry.toml` - Registry of global shortcuts
+  - `.local/bin/keys-check.py` - Read-only shortcut conflict check
+  - `.config/raycast-scripts/` - Raycast script commands
 - **Development Tools**:
   - `.gitconfig`, `.gitconfig.user` - Git configuration
   - `.tmux.conf` - tmux terminal multiplexer settings
@@ -67,10 +64,8 @@ brew bundle cleanup --force
 
 ### Key Features
 
-- **Multi-terminal Support**: Configurations for WezTerm, Ghostty, Alacritty, and Kitty
-- **Tiling Window Management**: Multiple options (AeroSpace, Yabai, Rectangle, Hammerspoon)
+- **Terminal**: Ghostty
 - **Custom Status Bar**: SketchyBar with modular plugins for system monitoring
-- **Input Customization**: Karabiner for key remapping with language switching support
 - **Development Environment**: Comprehensive setup for multiple languages and tools
 
 ### Stow Integration
@@ -90,6 +85,5 @@ When making changes to configurations:
 
 - This repository contains personal configurations and may need adaptation for other users
 - Some configurations depend on specific fonts (Meslo Nerd Font, SF Pro) and applications installed via Brewfile
-- Karabiner configuration includes Korean/English language switching keybindings
 - SketchyBar configuration is modular with separate plugin files for different system monitors
-- Some symlinks point to external directories (like `.hammerspoon` and other app-specific configs)
+- Some symlinks point to external directories (app-specific configs)
