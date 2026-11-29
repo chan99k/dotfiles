@@ -4,12 +4,12 @@ This repository contains my personal macOS dotfiles configuration using GNU Stow
 
 ## Features
 
-- **Multi-terminal Support**: WezTerm, Ghostty, Alacritty configurations
-- **Window Management**: AeroSpace, Yabai, Rectangle, Hammerspoon
+- **Terminal**: Ghostty
+- **Window Management**: Yabai
 - **Custom Status Bar**: SketchyBar with modular plugins
 - **Shell Configuration**: ZSH with Oh-My-Zsh and Powerlevel10k
 - **Development Tools**: Git, Vim/Neovim, various CLI tools
-- **Input Customization**: Karabiner-Elements with language switching
+- **Keyboard Shortcuts**: shortcut registry and conflict check, Raycast script commands
 
 ## Quick Setup
 
@@ -76,11 +76,11 @@ rm -rf .config/nvim/.git
 ### Core Configuration Files
 
 - **Shell**: `.zshrc`, `.zprofile`, `.zshenv`
-- **Terminal**: `.wezterm.lua`, `.config/ghostty/`, `.config/alacritty/`
-- **Editor**: `.vimrc`, `.ideavimrc`, `.config/zed/`
-- **Window Manager**: `.config/aerospace/`, `.hammerspoon/`
+- **Terminal**: `.config/ghostty/`
+- **Editor**: `.vimrc`, `.ideavimrc`
+- **Window Manager**: `.config/yabai/`
 - **Status Bar**: `.config/sketchybar/`
-- **Input**: `.config/karabiner/`
+- **Keyboard**: `.config/keymap/`, `.config/raycast-scripts/`, `.local/bin/keys-check.py`
 - **Git**: `.gitconfig`, `.gitconfig.user`
 
 ### Environment Variables
