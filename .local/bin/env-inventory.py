@@ -20,7 +20,7 @@ from pathlib import Path
 
 HOME = Path.home()
 WORK = HOME / "workspace"
-DOT = HOME / "dotfiles"
+DOT = Path(os.environ.get("DOTFILES", HOME / "workspace" / "infra" / "dotfiles"))
 NOW = dt.datetime.now(dt.timezone.utc)
 ENV = {**os.environ, "HOMEBREW_NO_AUTO_UPDATE": "1", "HOMEBREW_NO_INSTALL_CLEANUP": "1", "HOMEBREW_NO_ENV_HINTS": "1"}
 
