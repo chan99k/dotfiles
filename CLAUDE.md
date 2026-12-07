@@ -37,7 +37,7 @@ brew bundle cleanup --force
 
 ### Core Components
 
-- **Shell Configuration**: `.zshrc`, `.zprofile`, `.zshenv` - ZSH shell setup with Oh-My-Zsh and Powerlevel10k
+- **Shell Configuration**: `.zshrc`, `.zprofile`, `.zshenv` - ZSH shell setup with Oh-My-Zsh (agnoster theme)
 - **Terminal Emulators**:
   - `.config/ghostty/` - Ghostty terminal settings
 - **Editors**:
@@ -51,8 +51,7 @@ brew bundle cleanup --force
   - `.local/bin/keys-check.py` - Read-only shortcut conflict check
   - `.config/raycast-scripts/` - Raycast script commands
 - **Development Tools**:
-  - `.gitconfig`, `.gitconfig.user` - Git configuration
-  - `.tmux.conf` - tmux terminal multiplexer settings
+  - `.gitconfig` - Git configuration
   - `Brewfile` - Homebrew package definitions
 
 ### Configuration Directory Structure
