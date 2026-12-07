@@ -25,8 +25,7 @@ Pick the form by the content:
 | Events over time | Timeline (time, then event) |
 
 If lines cross, reorder the lanes; if they still tangle, fall back to one dimension. A swimlane
-fits about 3 to 4 time columns within 90 columns. Basis: vault
-raw/research/다이어그램-중심-문서-작성-연구-커뮤니티-조사.md, section 9.
+fits about 3 to 4 time columns within 90 columns.
 
 ## What counts as a response
 
@@ -43,9 +42,9 @@ Use this when reporting two or more pieces of work. Items waiting on the user co
 line per item: state tag, item, then who does what next.
 
 ```
-[내 차례]  PR 머지              Squash and merge 누르기
-[내 차례]  FDE 등록             FDE prompt 붙여넣기
-[완료]     유튜브 인사이트      매일 10:07, 실패 시 1h, 2h, 4h 뒤 재시도
+[내 차례]  PR 머지          Squash and merge 누르기
+[대기]     배포             PR 머지 뒤 진행
+[완료]     테스트 추가      실패 재현 후 통과 확인
 ```
 
 The tag `[내 차례]` means the user's turn.
@@ -68,9 +67,8 @@ The tag `[내 차례]` means the user's turn.
   carry: the reason, a judgment, a risk, and what the user has to decide.
 - When prose points at part of a diagram, use the exact label written in the diagram, not a
   position word such as "above", "below", or "the left box".
-- House rule (an experiment, not a research result): prose after a diagram is at most 3 bullets,
-  each at most 2 lines. If it does not fit, move it into a table or into the diagram's labels.
-  The list of decisions the user has to make is exempt; prefer a table for it. Starting point
-  and review plan: vault raw/research/다이어그램-중심-문서-작성-연구-커뮤니티-조사.md, section 8.
+- Prose after a diagram is at most 3 bullets, each at most 2 lines. If it does not fit, move it
+  into a table or into the diagram's labels. The list of decisions the user has to make is
+  exempt; prefer a table for it.
 - Numbers, hashes and counts come from commands run in this turn, not from memory or another
   session's report.
