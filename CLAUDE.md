@@ -80,6 +80,13 @@ When making changes to configurations:
 4. Update Brewfile if new packages are added
 5. Consider compatibility across different macOS versions
 
+## Claude 기여자 표시(attribution) 분리
+
+- 전역 기본값은 끔이다. `.claude/settings.json`의 `attribution`이 커밋 trailer(Co-Authored-By)와 PR 문구를 숨기고, 세션 링크도 뺀다
+- 켜고 싶은 저장소만 그 저장소의 `.claude/settings.local.json`(git 제외)에 `{"attribution": {"commit": "Co-Authored-By: Claude <noreply@anthropic.com>"}}` 를 둔다
+- 우선순위는 저장소 local > 저장소 shared > 전역 순이다. 전역은 이 저장소에서 코드로 관리하고 예외는 각 저장소에 둔다
+- 옛 `includeCoAuthoredBy`는 deprecated 라 쓰지 않는다
+
 ## Important Notes
 
 - This repository contains personal configurations and may need adaptation for other users
