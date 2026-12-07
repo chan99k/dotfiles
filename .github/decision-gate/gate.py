@@ -15,6 +15,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import checklist
+
 HERE = Path(__file__).resolve().parent
 MAX_CHARS = 60000
 EXCLUDES = [":(exclude)*.lock", ":(exclude)package-lock.json", ":(exclude).secrets.baseline"]
@@ -50,6 +52,22 @@ def parse_diff(diff_text):
             if current is not None:
                 chunks.append(line[1:])
     return "\n".join(chunks)
+
+
+def changed_files(base, head):
+    out = subprocess.run(
+        ["git", "diff", "--name-only", f"{base}...{head}"],
+        check=True, capture_output=True, text=True,
+    ).stdout
+    return [f for f in out.splitlines() if f]
+
+
+def load_checklist_config():
+    """저장소가 체크리스트 연결 설정을 갖고 있을 때만 돌려준다."""
+    path = Path(".github/decision-gate/checklist.json")
+    if not path.is_file():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def prefilter(text):
@@ -150,6 +168,32 @@ def write_summary(lines):
     print(text)
 
 
+def run_checklist(cfg, probs, files):
+    """PR 본문 체크리스트를 판정하고, 확신 높은 항목만 체크한다. 요약에 붙일 줄을 돌려준다."""
+    body = os.environ.get("PR_BODY", "")
+    repo, number = os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("PR_NUMBER", "")
+    token = os.environ.get("GITHUB_TOKEN", "")
+    results = checklist.evaluate(body, cfg["rules"], probs, files, True, cfg.get("max_p", 0.2))
+    if not results:
+        return ["", "### 체크리스트", "설정에 연결된 항목이 PR 본문에 없다"]
+    to_check = [r[4] for r in results if r[2] == "check"]
+    wrote = False
+    notes = []
+    if token and repo and number:
+        try:
+            if to_check:
+                checklist.update_body(repo, number, token, checklist.apply_checks(body, to_check))
+                wrote = True
+            checklist.upsert_comment(repo, number, token, checklist.render_comment(results, wrote))
+        except RuntimeError as e:
+            notes.append(f"PR 갱신 실패({e}). 결과는 이 요약에만 남는다")
+    else:
+        notes.append("토큰이나 PR 정보가 없어 PR 은 바꾸지 않았다")
+    rows = ["", "### 체크리스트", "", "| 항목 | 판정 | 근거 |", "|---|---|---|"]
+    rows += [f"| {t[:50]} | {v} | {why} |" for t, _, v, why, _ in results]
+    return rows + notes
+
+
 def main():
     base, head = os.environ["BASE_SHA"], os.environ["HEAD_SHA"]
     provider = os.environ.get("DECISION_PROVIDER", "google")
@@ -180,7 +224,12 @@ def main():
         return 0
 
     preamble, questions = load_questions()
-    payload = preamble + "\n\n" + text[:MAX_CHARS]
+    base_names = list(questions)
+    files = changed_files(base, head)
+    cfg = load_checklist_config() if os.environ.get("PR_BODY") is not None else None
+    if cfg:
+        questions = {**questions, **cfg.get("questions", {})}
+    payload = preamble + "\n\n변경된 파일: " + ", ".join(files) + "\n\n" + text[:MAX_CHARS]
     truncated = len(text) > MAX_CHARS
     try:
         probs = call(key, payload, questions)
@@ -194,10 +243,13 @@ def main():
     for name in questions:
         p = probs.get(name)
         verdict = judge(p, warn, review)
-        flagged = flagged or verdict in ("warn", "review", "unknown")
+        if name in base_names:
+            flagged = flagged or verdict in ("warn", "review", "unknown")
         rows.append(f"| {name} | {'-' if p is None else f'{p:.2f}'} | {verdict} |")
     if truncated:
         rows += ["", f"입력이 {MAX_CHARS}자를 넘어 앞부분만 점검했다."]
+    if cfg:
+        rows += run_checklist(cfg, probs, files)
     write_summary(rows)
     if flagged:
         print("::warning::decision-gate 경고 또는 확인 필요 항목이 있다 (시범 기간이라 실패 처리하지 않음)")
