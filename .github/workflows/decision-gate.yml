@@ -1,0 +1,56 @@
+name: decision-gate
+
+# 이 저장소의 PR 에서 직접 돌고, 다른 저장소는 workflow_call 로 부른다.
+# 호출 예시는 .github/decision-gate/README.md 참고.
+on:
+  pull_request:
+  workflow_call:
+    inputs:
+      provider:
+        description: "google 또는 openai"
+        type: string
+        default: google
+    secrets:
+      GEMINI_API_KEY:
+        required: false
+      OPENAI_API_KEY:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: PR 저장소 체크아웃
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # 게이트 스크립트가 없는 저장소(호출하는 쪽)는 dotfiles 에서 스크립트만 받아 온다
+      - name: 게이트 스크립트 받기
+        if: hashFiles('.github/decision-gate/gate.py') == ''
+        uses: actions/checkout@v4
+        with:
+          repository: chan99k/dotfiles
+          ref: chan99k
+          path: .decision-gate-src
+          sparse-checkout: .github/decision-gate
+          persist-credentials: false
+
+      - name: 점검 실행
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          DECISION_PROVIDER: ${{ inputs.provider || 'google' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -f .github/decision-gate/gate.py ]; then
+            python3 .github/decision-gate/gate.py
+          else
+            python3 .decision-gate-src/.github/decision-gate/gate.py
+          fi
