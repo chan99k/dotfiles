@@ -1,169 +1,193 @@
-# Personal Dotfiles
+# dotfiles
 
-This repository contains my personal macOS dotfiles configuration using GNU Stow for symlink management.
+chan99k 의 macOS 개발 환경 설정. GNU Stow 로 이 저장소의 파일을 홈 디렉토리에 symlink 해서 쓴다.
 
-## Features
+> Stow - 저장소 안의 파일 구조를 그대로 본떠 홈(`~`)에 symlink(바로가기 파일)를 만들어 주는 도구.
+> 원본은 저장소에 한 벌만 두고, 홈에는 그곳을 가리키는 링크만 생긴다. 그래서 설정을 고치면 곧바로 git 변경으로 잡힌다.
 
-- **Terminal**: Ghostty
-- **Window Management**: Yabai
-- **Custom Status Bar**: SketchyBar with modular plugins
-- **Shell Configuration**: ZSH with Oh-My-Zsh and Powerlevel10k
-- **Development Tools**: Git, Vim/Neovim, various CLI tools
-- **Keyboard Shortcuts**: shortcut registry and conflict check, Raycast script commands
+```
+~/dotfiles/.zshrc            <---- ~/.zshrc            (symlink)
+~/dotfiles/.config/ghostty/  <---- ~/.config/ghostty/  (symlink)
+~/dotfiles/README.md               (홈에 링크하지 않음: .stow-local-ignore)
+```
 
-## Quick Setup
+이 저장소는 msbaek/dotfiles 의 fork 에서 시작했다. `main` 브랜치는 원본 이력이고, 실제로 쓰는 브랜치는 `chan99k` 다.
 
-### 1. Prerequisites
+## 현재 구성
 
-Ensure you have the following installed:
+| 영역 | 도구 | 설정 위치 |
+|---|---|---|
+| 셸 | zsh + Oh-My-Zsh (테마 agnoster, 플러그인 git, zsh-autosuggestions, autojump) | `.zshrc`, `.zprofile`, `.zshenv` |
+| 터미널 | Ghostty (글꼴 JetBrains Mono) | `.config/ghostty/` |
+| 터미널 멀티플렉서 | herdr | `.claude/hooks/herdr-*.sh` |
+| 에디터 | Neovim (LazyVim 기반), Vim, IdeaVim | `.config/nvim/`, `.vimrc`, `.ideavimrc` |
+| 파일 탐색 | yazi, lsd | `.config/yazi/`, `.config/lsd/` |
+| Git | git, delta, lazygit, gh, 전역 훅(gitleaks) | `.gitconfig`, `.config/git/`, `.config/lazygit/` |
+| 단축키 | 단축키 대장과 겹침 검사, Raycast script command | `.config/keymap/`, `.local/bin/keys-check.py`, `.config/raycast-scripts/` |
+| AI 도구 | Claude Code 설정, agent, skill, hook / Goose | `.claude/`, `.config/goose/` |
+| JetBrains | Live Template, keymap | `jetbrains/`, `.config/keymap/intellij/` |
+| 패키지 | Homebrew | `Brewfile` |
+
+설정은 남아 있지만 지금 설치하지 않은 것: yabai, SketchyBar, borders (`.config/yabai/`, `.config/sketchybar/`, `.config/borders/`).
+
+### 셸에서 쓰는 주요 함수
+
+| 명령 | 하는 일 |
+|---|---|
+| `morning-update` | `brew update && brew upgrade`, Node LTS 갱신, `vault-check` 를 한 번에 |
+| `vault-check` | 볼트(`$VAULT`)의 승격 대기, 미분류, 미추적 노트 수를 센다. 읽기만 한다 |
+| `update-claude-code` | `brew upgrade --cask claude-code@latest` |
+| `anthkey <프로젝트>-<환경>` | Keychain 에서 Anthropic API 키를 꺼낸다. 등록은 `anthkey-set` |
+| `y` | yazi 를 열고, 닫을 때 고른 디렉토리로 `cd` |
+
+### 저장소에 두지 않는 것
+
+비밀값과 기기마다 다른 값은 git 에 올리지 않는다. 아래 파일은 있으면 읽고, 없으면 건너뛴다.
+
+| 파일 | 용도 | 읽는 곳 |
+|---|---|---|
+| `~/.secrets` | API 키 같은 머신별 비밀값 | `.zshrc` |
+| `~/.zshenv.local` | 이 기기에만 두는 환경변수 | `.zshenv` |
+| macOS Keychain | Anthropic API 키 (`anthropic-<프로젝트>-<환경>`) | `anthkey` |
+| `~/.config/sops/age/keys.txt` | sops 복호화 키 | `SOPS_AGE_KEY_FILE` |
+
+## 새 맥 세팅
+
+순서가 중요하다. 특히 Oh-My-Zsh 설치기가 `~/.zshrc` 를 새로 만들기 때문에, 그 다음에 stow 를 해야 한다.
+
+```
+1. Xcode CLT  ->  2. Homebrew  ->  3. clone  ->  4. brew bundle
+      ->  5. Oh-My-Zsh + 플러그인  ->  6. stow  ->  7. 런타임 & 기기별 값  ->  8. 앱 연결
+```
+
+### 1. Xcode Command Line Tools
 
 ```bash
-# Install Homebrew if not already installed
+xcode-select --install
+```
+
+git 과 컴파일러가 여기 들어 있다. Homebrew 도 이게 있어야 설치된다.
+
+### 2. Homebrew
+
+```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-
-# Install Git and Stow
-brew install git stow
+eval "$(/opt/homebrew/bin/brew shellenv)"
 ```
 
-### 2. Clone Repository
+두 번째 줄은 지금 열린 셸에서 `brew` 를 바로 쓰기 위한 것이다. 이후로는 `.zprofile` 이 대신한다.
+
+### 3. 저장소 받기
 
 ```bash
-git clone <repository-url> ~/dotfiles
+git clone https://github.com/chan99k/dotfiles.git ~/dotfiles
 cd ~/dotfiles
+git switch chan99k
 ```
 
-### 3. Install Dependencies
+경로는 꼭 `~/dotfiles` 로 둔다. Neovim 의 `colors.lua` 가 `~/dotfiles/active-colorscheme.sh` 를 직접 읽는다.
+
+### 4. 패키지 설치
 
 ```bash
-brew bundle --file=Brewfile
+brew bundle --file=~/dotfiles/Brewfile
 ```
 
-### 4. Set Up Environment Variables
+Brewfile 에 없는 앱은 따로 설치한다: Raycast, JetBrains Toolbox, OrbStack, ego lite, Dia, JetBrains Mono 글꼴(`brew install --cask font-jetbrains-mono`).
+
+### 5. Oh-My-Zsh 와 플러그인
 
 ```bash
-# Copy and edit API keys (if needed)
-cp .env.ktown4u.example .env.ktown4u
-# Edit .env.ktown4u with your actual API keys
-
-# Copy and edit Git configuration
-cp .gitconfig.user.example .gitconfig.user
-# Edit .gitconfig.user with your Git user info
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+git clone https://github.com/zsh-users/zsh-autosuggestions \
+  ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
 ```
 
-### 5. Set Up SSH Configuration (Optional)
+`zsh-autosuggestions` 는 Oh-My-Zsh 에 기본으로 들어 있지 않아 따로 받는다. `zsh-syntax-highlighting` 은 Brewfile 이 설치한다.
+
+### 6. stow 로 링크 만들기
+
+설치기들이 만든 기본 파일이 있으면 stow 가 충돌로 멈춘다. 먼저 치워 둔다.
 
 ```bash
-# Add contents to your SSH config
-cat .ssh-config.example >> ~/.ssh/config
-# Edit ~/.ssh/config with your server information
-```
+mkdir -p ~/dotfiles-backup
+for f in .zshrc .zprofile .zshenv .gitconfig .vimrc; do
+  [ -e ~/$f ] && [ ! -L ~/$f ] && mv ~/$f ~/dotfiles-backup/
+done
 
-### 6. Deploy Dotfiles
-
-```bash
-stow .
-```
-
-### 7. Install LazyVim (Optional)
-
-```bash
-git clone https://github.com/LazyVim/starter ~/.config/nvim
-rm -rf .config/nvim/.git
-```
-
-## Structure
-
-### Core Configuration Files
-
-- **Shell**: `.zshrc`, `.zprofile`, `.zshenv`
-- **Terminal**: `.config/ghostty/`
-- **Editor**: `.vimrc`, `.ideavimrc`
-- **Window Manager**: `.config/yabai/`
-- **Status Bar**: `.config/sketchybar/`
-- **Keyboard**: `.config/keymap/`, `.config/raycast-scripts/`, `.local/bin/keys-check.py`
-- **Git**: `.gitconfig`, `.gitconfig.user`
-
-### Environment Variables
-
-Sensitive information is stored in `.env.*` files (not tracked in Git):
-
-- **`.env.ktown4u`**: Company-related API keys and settings
-- **Templates**: `*.example` files show the expected format
-
-## Security
-
-This repository is designed to be safely shared publicly:
-
-- ✅ **No sensitive data** in tracked files
-- ✅ **Template files** provided for easy setup
-- ✅ **Environment variables** properly separated
-- ✅ **SSH and Git configs** excluded from tracking
-
-## Maintenance
-
-### Update Brewfile
-```bash
-brew bundle dump --force
-```
-
-### Check for missing packages
-```bash
-brew bundle cleanup --force
-```
-
-### Update dotfiles
-```bash
 cd ~/dotfiles
-git pull
-stow .
+stow -n -v .   # 먼저 무엇을 링크할지 미리 본다 (dry run)
+stow -v .
 ```
 
-## Troubleshooting
+`stow --adopt .` 는 쓰지 않는 편이 낫다. 홈에 있던 파일을 저장소 안으로 끌어와 덮어쓰기 때문에, 저장소의 설정이 설치기가 만든 기본값으로 바뀐다.
 
-### Missing API Keys
-If you see warnings about missing environment variables:
-1. Check if `.env.ktown4u` exists
-2. Compare with `.env.ktown4u.example`
-3. Restart terminal after changes
-
-### SSH Connection Issues
-1. Check `~/.ssh/config` configuration
-2. Ensure key permissions: `chmod 600 ~/.ssh/your_key`
-3. Verify server information
-
-### Stow Conflicts
-If stow reports conflicts:
-```bash
-stow --adopt .  # Adopt existing files
-```
-
-## Usage with dotfiles-private
-
-This repository works together with a private companion repository for sensitive data.
-
-### New Machine Setup
+### 7. 런타임과 기기별 값
 
 ```bash
-# 1. Clone public dotfiles
-git clone https://github.com/msbaek/dotfiles ~/dotfiles
-cd ~/dotfiles && stow .
-brew bundle
+# Node: nvm 으로 LTS 설치
+nvm install --lts && nvm alias default 'lts/*'
 
-# 2. Clone private dotfiles (optional - for personal machines)
-git clone git@github.com:msbaek/dotfiles-private ~/dotfiles-private
-cd ~/dotfiles-private && stow .
+# Java: Homebrew JDK 를 jenv 에 등록
+jenv add /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
+jenv add /opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
+jenv add /opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home
+
+# GitHub CLI 로그인 (.gitconfig 가 git 인증을 gh 에 맡긴다)
+gh auth login
+
+# 기기별 값과 비밀값
+touch ~/.secrets ~/.zshenv.local
+chmod 600 ~/.secrets
 ```
 
-### Graceful Degradation
+필요하면 `anthkey-set <프로젝트>-<환경>` 으로 Anthropic API 키를 Keychain 에 넣는다.
 
-The public dotfiles work standalone. Private repo adds credentials:
+### 8. 앱 연결
 
-| File | Behavior without private repo |
-|------|-------------------------------|
-| `.gitconfig.user` | Git `[include]` ignores missing files |
-| `.claude/claude_desktop_config.json` | Claude Desktop uses default settings |
-| `.env.ktown4u` | Already conditional: `[[ -f ]] && source` |
+- **Raycast**: Settings > Extensions > Script Commands 에서 `~/.config/raycast-scripts` 를 추가한다
+- **JetBrains**: IntelliJ 를 한 번 실행한 뒤 `~/dotfiles/jetbrains/sync-templates.sh` 로 Live Template 을 넣는다
+- **Neovim**: `nvim` 을 처음 열면 lazy.nvim 이 플러그인을 알아서 받는다. LazyVim starter 를 따로 clone 하지 않는다 (설정이 이미 저장소에 있다)
 
-## License
+### 확인
 
-Feel free to use any part of these configurations for your own setup.
+```bash
+exec zsh                                     # 새 셸
+echo $VAULT                                  # ~/workspace/vault
+git config core.hooksPath                    # ~/.config/git/hooks
+python3 -I ~/dotfiles/.local/bin/keys-check.py   # 단축키 겹침 검사
+```
+
+## 유지 관리
+
+### 패키지를 추가하거나 뺄 때
+
+Brewfile 은 손으로 고친다. `brew bundle dump --force` 는 지금 깔린 모든 것을 통째로 다시 쓰므로, 시험 삼아 깐 패키지까지 들어간다.
+
+```bash
+brew bundle check --file=~/dotfiles/Brewfile             # Brewfile 대비 빠진 것
+brew bundle cleanup --file=~/dotfiles/Brewfile           # Brewfile 에 없는데 깔린 것 (목록만)
+```
+
+`cleanup` 은 `--force` 를 붙여야 실제로 지운다. 목록을 먼저 보고 판단한다.
+
+### 설정을 고칠 때
+
+저장소의 파일을 바로 고치면 된다. 홈의 파일이 symlink 라 즉시 반영된다. 새 파일이나 디렉토리를 추가했을 때만 다시 링크한다.
+
+```bash
+cd ~/dotfiles && stow -R -v .
+```
+
+`-R`(restow) 은 `.stow-local-ignore` 에 새로 넣은 항목의 옛 링크도 걷어낸다.
+
+### 커밋 전 검사
+
+- 전역 git 훅(`~/.config/git/hooks/pre-commit`)이 모든 저장소에서 gitleaks 로 비밀값을 검사한다
+- `.pre-commit-config.yaml` 에는 detect-secrets, 키 파일과 `.env.*` 차단 같은 검사가 있다. 다만 `core.hooksPath` 를 바꿔 둔 상태에서는 `pre-commit install` 이 거부되므로, 쓰려면 `pre-commit run --all-files` 로 직접 돌린다
+
+## 알아둘 점
+
+- `.gitconfig` 의 `hooksPath` 와 일부 경로는 사용자 이름 `chan99` 을 전제로 한다. 다른 이름의 계정에서는 고쳐서 쓴다
+- `.claude/skills/gstack` 은 submodule 이지만 stow 대상이 아니다. gstack 이 직접 `~/.claude/skills/gstack` 에 설치한다
+- `.config/goose/skills/` 는 기기마다 Goose 설치 과정이 만드는 링크라 추적하지 않는다
