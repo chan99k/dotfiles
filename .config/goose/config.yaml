@@ -16,15 +16,3 @@ extensions:
     name: jetbrains
     timeout: 300
     type: builtin
-  ktown4u-db:
-    args:
-      - jdbc@quarkiverse/quarkus-mcp-servers
-      - jdbc:mariadb://***REMOVED-HOST***:3306/hmmall
-      - -ubedrock
-      - -p***REMOVED***
-    cmd: jbang
-    enabled: true
-    envs: {}
-    name: ktown4u_db
-    timeout: null
-    type: stdio

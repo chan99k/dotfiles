@@ -64,19 +64,13 @@ export PATH="$PATH:$HOME/.rvm/bin"
 # Node.js — nvm으로 관리 (default: v20)
 
 # Deno runtime
-export PATH="/Users/chan99/.deno/bin:$PATH"
-
-# Python 3.11
-export PATH="/opt/homebrew/opt/python@3.11/libexec/bin:$PATH"
-
-# MySQL 8.0 client
-export PATH="/opt/homebrew/opt/mysql@8.0/bin:$PATH"
+export PATH="$HOME/.deno/bin:$PATH"
 
 # Go binaries
-export PATH="$PATH:/Users/chan99/go/bin"
+export PATH="$PATH:$HOME/go/bin"
 
 # Antigravity tool
-export PATH="/Users/chan99/.antigravity/antigravity/bin:$PATH"
+export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 
 # Bun (JavaScript runtime & toolkit)
 export BUN_INSTALL="$HOME/.bun"
@@ -115,7 +109,8 @@ export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/keys.txt"
 # alias zshreload="source ~/.zshrc"
 
 # Obsidian CLI: run commands against the vault from anywhere
-export OBSIDIAN_VAULT="$HOME/chan99k-workspace/chan99k's vault"
+# 볼트 경로의 정본은 .zshenv 의 VAULT 하나만 둔다
+export OBSIDIAN_VAULT="$VAULT"
 obs() { (cd "$OBSIDIAN_VAULT" && obsidian "$@") }
 
 
@@ -135,7 +130,7 @@ update-node-lts() {
 # Claude Code update
 update-claude-code() {
     echo "Updating Claude Code..."
-    brew upgrade --cask claude-code
+    brew upgrade --cask claude-code@latest
     echo "Claude Code updated to: $(claude --version)"
 }
 
@@ -155,7 +150,7 @@ update-claude-code() {
 #   미분류            status 도 dest 도 없는 노트. 행선지가 정해지지 않았다
 #   미추적 .md        커밋되지 않은 노트. 구볼트 git 이 이 수치로 죽었다
 vault-check() {
-    local V="$HOME/vault" f
+    local V="$VAULT" f
     [[ -d "$V" ]] || { echo "vault: $V 없음, 건너뜀"; return 0 }
 
     local -a research_pending inbox_pending unclassified
@@ -200,8 +195,7 @@ morning-update() {
     echo "\n=== Node.js LTS ==="
     update-node-lts
 
-    echo "\n=== Gemini CLI ==="
-    npm update -g @google/gemini-cli
+    # gemini-cli 는 Brewfile 로 설치하므로 위의 brew upgrade 가 함께 올린다
     echo "Gemini CLI: $(gemini --version 2>/dev/null || echo 'version check failed')"
 
     echo "\n=== vault ==="
