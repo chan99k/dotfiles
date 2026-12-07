@@ -615,7 +615,7 @@ def main():
         f"- wrangler: {'있음' if other['wrangler'] else '설치돼 있지 않아 조회하지 않음'}",
         f"- Docker daemon: {'실행 중' if other['docker_running'] else '꺼져 있어 image 조회를 건너뜀'}",
         "- 커넥터(Jira, Confluence, Notion, Linear)와 키체인은 이번 script 의 범위 밖", "",
-        "## 다시 돌리기", "", "```", "python3 -I ~/dotfiles/.local/bin/env-inventory.py --note <새 노트.md> --raw <원자료.json>", "```", "",
+        "## 다시 돌리기", "", "```", "python3 -I ~/.local/bin/env-inventory.py --note <새 노트.md> --raw <원자료.json>", "```", "",
     ]
     text = "\n".join(parts).replace(str(HOME), "~")
     text = re.sub(r"[\w.+-]+@[\w-]+\.[A-Za-z]{2,}", "<email>", text)

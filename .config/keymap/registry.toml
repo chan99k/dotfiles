@@ -1,4 +1,4 @@
-# 단축키 대장. 사람이 고친다. 검사: python3 -I ~/dotfiles/.local/bin/keys-check.py
+# 단축키 대장. 사람이 고친다. 검사: python3 -I ~/.local/bin/keys-check.py
 #
 # 앱의 전역 hotkey 와 herdr prefix 만 적는다. 앱 안의 key 는 적지 않는다.
 # macOS 시스템 단축키는 검사기가 설정에서 전부 읽으므로 적지 않는다.
