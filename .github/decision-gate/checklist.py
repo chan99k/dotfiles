@@ -69,10 +69,11 @@ def evaluate(body, rules, probs, changed_files, prefilter_clean, max_p=0.2):
         rule = find_rule(text, rules)
         if rule is None:
             continue
-        if checked:
-            out.append((text, True, "already", "이미 체크됨, 건드리지 않음", i))
-            continue
         verdict, reason = decide(rule, probs, changed_files, prefilter_clean, max_p)
+        if checked:
+            # 이미 체크된 항목은 풀지 않는다. 지금 모델 판정만 참고로 남긴다
+            out.append((text, True, "already", f"이미 체크됨, 건드리지 않음. 현재 판정: {reason}", i))
+            continue
         out.append((text, False, verdict, reason, i))
     return out
 
@@ -84,8 +85,9 @@ def render_comment(results, wrote_body):
     for text, _, verdict, reason, _ in results:
         short = text if len(text) <= 60 else text[:57] + "..."
         rows.append(f"| {short} | {icon[verdict]} | {reason} |")
-    if not wrote_body:
-        rows += ["", "본문 체크박스는 바꾸지 못했다(권한 없음 또는 자동 체크할 항목 없음)."]
+    wanted = any(r[2] == "check" for r in results)
+    if wanted and not wrote_body:
+        rows += ["", "자동 체크할 항목이 있었지만 본문을 바꾸지 못했다(권한 없음)."]
     rows += ["", "자동 체크는 모델 판정이다. 확인 필요와 알 수 없음 항목은 직접 확인한다."]
     return "\n".join(rows)
 
