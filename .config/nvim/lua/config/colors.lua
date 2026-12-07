@@ -5,7 +5,9 @@ local function load_colors()
   local home = os.getenv("HOME")
   -- local active_folder = home .. "/github/dotfiles-latest/colorscheme/active"
   -- local active_file = active_folder .. "/active-colorscheme.sh"
-  local active_file = home .. "/dotfiles/active-colorscheme.sh"
+  -- 저장소 위치는 .zshenv 의 DOTFILES. GUI 로 띄워 환경변수가 없을 때를 위해 기본값을 둔다
+  local dotfiles = os.getenv("DOTFILES") or (home .. "/workspace/infra/dotfiles")
+  local active_file = dotfiles .. "/active-colorscheme.sh"
 
   -- Check if the active colorscheme file exists
   local file = io.open(active_file, "r")

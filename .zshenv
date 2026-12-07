@@ -1,5 +1,8 @@
 export PATH=$HOME/development/flutter/bin:$PATH
 
+# dotfiles 저장소 위치 (stow 대상은 홈, 저장소 자체는 여기)
+export DOTFILES="$HOME/workspace/infra/dotfiles"
+
 # Obsidian vault path
 export VAULT="$HOME/workspace/vault"
 

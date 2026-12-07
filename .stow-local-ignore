@@ -27,9 +27,10 @@ docs
 settings\.json\.full
 
 # Repo tooling
-# 레포 경로에서 직접 쓰는 것들 (nvim colors.lua 가 ~/dotfiles/active-colorscheme.sh 를 읽고,
+# 레포 경로에서 직접 쓰는 것들 (nvim colors.lua 가 $DOTFILES/active-colorscheme.sh 를 읽고,
 # jetbrains/sync-templates.sh 는 레포 안에서 실행한다). 홈에 링크할 이유가 없다
 active-colorscheme\.sh
+\.stowrc
 jetbrains
 \.pre-commit-config\.yaml
 \.secrets\.baseline
