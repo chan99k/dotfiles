@@ -179,7 +179,18 @@ brew bundle cleanup --file=~/dotfiles/Brewfile           # Brewfile 에 없는�
 cd ~/dotfiles && stow -R -v .
 ```
 
-`-R`(restow) 은 `.stow-local-ignore` 에 새로 넣은 항목의 옛 링크도 걷어낸다.
+`.stow-local-ignore` 에 항목을 새로 넣어도, 이미 만들어진 옛 링크는 stow 가 건드리지 않는다. 그런 링크는 직접 지운다 (symlink 만 지우므로 저장소의 원본은 남는다).
+
+```bash
+find ~/.claude/plans -maxdepth 1 -type l -lname '*dotfiles/*' -print -delete   # 예시
+```
+
+### stow 충돌이 날 때
+
+`stow -n -v .` 가 `cannot stow ... over existing target` 이나 `existing target is not owned by stow` 를 내면 아무것도 바뀌지 않은 채 멈춘 것이다. 흔한 원인은 두 가지다.
+
+- **실제 파일이 링크 자리에 있다**: Claude Code 같은 앱이 설정을 저장하면서 symlink 를 실제 파일로 바꿔 놓는 경우가 많다 (`~/.claude/settings.json`). 작업 트리가 깨끗한 상태에서 `stow --adopt -v .` 로 홈의 파일을 저장소로 가져온 뒤, `git diff` 로 확인하고 원하지 않는 변경은 `git checkout -- <파일>` 로 되돌린다
+- **절대경로 symlink**: 손으로 만든 `~/.claude/skills/x -> /Users/chan99/dotfiles/...` 같은 링크는 stow 소유가 아니라서 막힌다. 링크만 지우고 stow 를 다시 돌리면 상대경로 링크로 바뀐다
 
 ### 커밋 전 검사
 
