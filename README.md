@@ -6,9 +6,9 @@ chan99k 의 macOS 개발 환경 설정. GNU Stow 로 이 저장소의 파일을 
 > 원본은 저장소에 한 벌만 두고, 홈에는 그곳을 가리키는 링크만 생긴다. 그래서 설정을 고치면 곧바로 git 변경으로 잡힌다.
 
 ```
-~/dotfiles/.zshrc            <---- ~/.zshrc            (symlink)
-~/dotfiles/.config/ghostty/  <---- ~/.config/ghostty/  (symlink)
-~/dotfiles/README.md               (홈에 링크하지 않음: .stow-local-ignore)
+$DOTFILES/.zshrc            <---- ~/.zshrc            (symlink)
+$DOTFILES/.config/ghostty/  <---- ~/.config/ghostty/  (symlink)
+$DOTFILES/README.md               (홈에 링크하지 않음: .stow-local-ignore)
 ```
 
 이 저장소는 msbaek/dotfiles 의 fork 에서 시작했다. `main` 브랜치는 원본 이력이고, 실제로 쓰는 브랜치는 `chan99k` 다.
@@ -80,17 +80,20 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 ### 3. 저장소 받기
 
 ```bash
-git clone https://github.com/chan99k/dotfiles.git ~/dotfiles
-cd ~/dotfiles
+mkdir -p ~/workspace/infra
+git clone https://github.com/chan99k/dotfiles.git ~/workspace/infra/dotfiles
+cd ~/workspace/infra/dotfiles
 git switch chan99k
 ```
 
-경로는 꼭 `~/dotfiles` 로 둔다. Neovim 의 `colors.lua` 가 `~/dotfiles/active-colorscheme.sh` 를 직접 읽는다.
+저장소는 `~/workspace/infra/dotfiles` 에 둔다. Neovim 의 `colors.lua` 가 `$DOTFILES/active-colorscheme.sh` 를 직접 읽고, `DOTFILES` 는 `.zshenv` 가 이 경로로 정한다. 다른 곳에 두려면 `.zshenv` 의 `DOTFILES` 를 같이 바꾼다.
+
+저장소가 홈 바로 아래가 아니어도 `stow .` 는 홈에 링크한다. 저장소의 `.stowrc` 가 대상을 `~` 로 고정하기 때문이다.
 
 ### 4. 패키지 설치
 
 ```bash
-brew bundle --file=~/dotfiles/Brewfile
+brew bundle --file=~/workspace/infra/dotfiles/Brewfile
 ```
 
 Brewfile 에 없는 앱은 따로 설치한다: Raycast, JetBrains Toolbox, OrbStack, ego lite, Dia, JetBrains Mono 글꼴(`brew install --cask font-jetbrains-mono`).
@@ -115,7 +118,7 @@ for f in .zshrc .zprofile .zshenv .gitconfig .vimrc; do
   [ -e ~/$f ] && [ ! -L ~/$f ] && mv ~/$f ~/dotfiles-backup/
 done
 
-cd ~/dotfiles
+cd ~/workspace/infra/dotfiles
 stow -n -v .   # 먼저 무엇을 링크할지 미리 본다 (dry run)
 stow -v .
 ```
@@ -146,7 +149,7 @@ chmod 600 ~/.secrets
 ### 8. 앱 연결
 
 - **Raycast**: Settings > Extensions > Script Commands 에서 `~/.config/raycast-scripts` 를 추가한다
-- **JetBrains**: IntelliJ 를 한 번 실행한 뒤 `~/dotfiles/jetbrains/sync-templates.sh` 로 Live Template 을 넣는다
+- **JetBrains**: IntelliJ 를 한 번 실행한 뒤 `$DOTFILES/jetbrains/sync-templates.sh` 로 Live Template 을 넣는다
 - **Neovim**: `nvim` 을 처음 열면 lazy.nvim 이 플러그인을 알아서 받는다. LazyVim starter 를 따로 clone 하지 않는다 (설정이 이미 저장소에 있다)
 
 ### 확인
@@ -155,7 +158,7 @@ chmod 600 ~/.secrets
 exec zsh                                     # 새 셸
 echo $VAULT                                  # ~/workspace/vault
 git config core.hooksPath                    # ~/.config/git/hooks
-python3 -I ~/dotfiles/.local/bin/keys-check.py   # 단축키 겹침 검사
+python3 -I ~/.local/bin/keys-check.py   # 단축키 겹침 검사
 ```
 
 ## 유지 관리
@@ -165,8 +168,8 @@ python3 -I ~/dotfiles/.local/bin/keys-check.py   # 단축키 겹침 검사
 Brewfile 은 손으로 고친다. `brew bundle dump --force` 는 지금 깔린 모든 것을 통째로 다시 쓰므로, 시험 삼아 깐 패키지까지 들어간다.
 
 ```bash
-brew bundle check --file=~/dotfiles/Brewfile             # Brewfile 대비 빠진 것
-brew bundle cleanup --file=~/dotfiles/Brewfile           # Brewfile 에 없는데 깔린 것 (목록만)
+brew bundle check --file=$DOTFILES/Brewfile             # Brewfile 대비 빠진 것
+brew bundle cleanup --file=$DOTFILES/Brewfile           # Brewfile 에 없는데 깔린 것 (목록만)
 ```
 
 `cleanup` 은 `--force` 를 붙여야 실제로 지운다. 목록을 먼저 보고 판단한다.
@@ -176,7 +179,7 @@ brew bundle cleanup --file=~/dotfiles/Brewfile           # Brewfile 에 없는�
 저장소의 파일을 바로 고치면 된다. 홈의 파일이 symlink 라 즉시 반영된다. 새 파일이나 디렉토리를 추가했을 때만 다시 링크한다.
 
 ```bash
-cd ~/dotfiles && stow -R -v .
+cd $DOTFILES && stow -R -v .
 ```
 
 `.stow-local-ignore` 에 항목을 새로 넣어도, 이미 만들어진 옛 링크는 stow 가 건드리지 않는다. 그런 링크는 직접 지운다 (symlink 만 지우므로 저장소의 원본은 남는다).

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """단축키 겹침 검사. 설정을 읽기만 한다.
 
-실행: python3 -I ~/dotfiles/.local/bin/keys-check.py [--registry 경로]
+실행: python3 -I ~/.local/bin/keys-check.py [--registry 경로]
 
 계층이 다를 때만 겹침이다. 앱끼리 같은 key 를 쓰는 것은 앞의 앱만 받으므로 보고하지 않는다.
   macOS, 전역  >  앞의 앱(IntelliJ, Dia, ego lite, Ghostty)
