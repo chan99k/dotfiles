@@ -176,9 +176,7 @@ sequenceDiagram
 | edit-counter.sh | PostToolUse (Edit/Write) | 동일 파일 반복 수정 감지, 5회 이상 시 리팩토링 제안 |
 | watch-notify.sh | PostToolUse, Stop, UserPromptSubmit | Apple Watch 알림 전송 (에러, 입력 필요, 작업 완료) |
 | check-env-files.sh | Pre-commit (Git hook) | .env 파일 커밋 방지 (.env.*.example만 허용) |
-| check-hardcoded-paths.sh | Pre-commit (Git hook) | 하드코딩된 개인 경로 검사 (/Users/msbaek) |
 | check-sensitive-files.sh | Pre-commit (Git hook) | 민감한 파일 커밋 방지 |
-| update-brewfile.sh | Manual / Scheduled | Brewfile 자동 업데이트 |
 
 ## 핵심 컨벤션
 
