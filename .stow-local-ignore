@@ -11,6 +11,9 @@ _darcs
 \.gitignore
 \.gitmodules
 
+# GitHub 저장소 메타(PR 템플릿 등). 홈에 링크할 이유가 없다
+\.github
+
 # Repo documentation
 README\.md
 CLAUDE\.md
