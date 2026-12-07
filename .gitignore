@@ -26,6 +26,7 @@
 .claude/cache
 .claude/paste-cache
 .claude/telemetry
+.claude/.update_check
 
 # ======================
 # Serena 관련
@@ -131,3 +132,9 @@ node_modules/
 # 기기마다 Goose 설치 과정이 알아서 건다.
 .config/goose/skills/
 *.bak-*
+
+# ======================
+# 이 저장소에서 연 세션이 남기는 런타임 파일
+# ======================
+.remember/
+.agentic-team/
