@@ -96,6 +96,18 @@ class ChecklistTest(unittest.TestCase):
         v = self.verdicts({"d": 0.9})
         self.assertEqual(v["Brew"], "already")
 
+    def test_already_checked_keeps_current_verdict_in_reason(self):
+        res = checklist.evaluate(BODY, RULES, {"d": 0.9}, [], True)
+        row = [r for r in res if r[2] == "already"][0]
+        self.assertIn("d=0.90", row[3])
+
+    def test_comment_footer_only_when_body_write_was_wanted_and_failed(self):
+        res = checklist.evaluate(BODY, RULES, {"a": 0.1, "b": 0.1, "c": 0.9, "d": 0.9, "e": 0.9}, [], True)
+        self.assertIn("바꾸지 못했다", checklist.render_comment(res, False))
+        self.assertNotIn("바꾸지 못했다", checklist.render_comment(res, True))
+        none = checklist.evaluate(BODY, RULES, {"a": 0.9, "b": 0.9, "c": 0.9, "d": 0.9, "e": 0.9}, [], True)
+        self.assertNotIn("바꾸지 못했다", checklist.render_comment(none, False))
+
     def test_or_files_changed_checks_even_if_high(self):
         v = self.verdicts({"e": 0.9}, files=["README.md"])
         self.assertEqual(v["새 맥 "], "check")
