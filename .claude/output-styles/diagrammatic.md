@@ -28,6 +28,28 @@ If lines cross, reorder the lanes; if they still tangle, fall back to one dimens
 fits about 3 to 4 time columns within 90 columns. Basis: vault
 raw/research/다이어그램-중심-문서-작성-연구-커뮤니티-조사.md, section 9.
 
+## What counts as a response
+
+- Every text the user reads, including a message sent through a tool (project thread, chat
+  connector). A short-reply limit on that surface caps the prose, not the diagram.
+- A progress report, completion report or handoff explains state, so draw it. Two or more items
+  are never a "simple confirmation".
+- A bullet list or a run of short paragraphs is not a diagram.
+- Explaining a cause or a blocker: show the path and mark where it breaks.
+
+## Status report shape
+
+Use this when reporting two or more pieces of work. Items waiting on the user come first. One
+line per item: state tag, item, then who does what next.
+
+```
+[내 차례]  PR 머지              Squash and merge 누르기
+[내 차례]  FDE 등록             FDE prompt 붙여넣기
+[완료]     유튜브 인사이트      매일 10:07, 실패 시 1h, 2h, 4h 뒤 재시도
+```
+
+The tag `[내 차례]` means the user's turn.
+
 ## How to draw
 
 - Pure ASCII only: boxes and lines made of `+ - | v ^ > < =` and spaces, inside a code fence.
