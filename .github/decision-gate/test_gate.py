@@ -1,5 +1,6 @@
 import unittest
 
+import checklist
 import gate
 
 
@@ -50,6 +51,65 @@ class GateTest(unittest.TestCase):
             {"type": "refusal", "name": "b"},
         ]}
         self.assertEqual(gate.parse_openai(resp, ["a", "b", "c"]), {"a": 0.2, "b": None, "c": None})
+
+
+BODY = "\r\n".join([
+    "## Checklist",
+    "",
+    "- [ ] 비밀값, 토큰, 개인 정보가 들어가지 않았다 (공개 저장소)",
+    "- [ ] 원작자(참고용 원본) 경로나 식별자를 걸러냈다 (차용 시)",
+    "- [x] Brewfile 변경이 필요하면 반영했다",
+    "- [ ] 새 맥 세팅 절차(brew bundle 후 stow .)에 영향이 있으면 README에 적었다",
+    "- [ ] 저장소에 없는 항목",
+])
+RULES = [
+    {"match": "비밀값, 토큰, 개인 정보", "questions": ["a", "b"], "requires_clean_prefilter": True},
+    {"match": "원작자", "questions": ["c"]},
+    {"match": "Brewfile 변경이 필요하면", "questions": ["d"], "or_files_changed": ["Brewfile"]},
+    {"match": "새 맥 세팅 절차", "questions": ["e"], "or_files_changed": ["README.md"]},
+]
+
+
+class ChecklistTest(unittest.TestCase):
+    def verdicts(self, probs, files=()):
+        res = checklist.evaluate(BODY, RULES, probs, list(files), True)
+        return {r[0][:4]: r[2] for r in res}
+
+    def test_unmapped_items_are_ignored(self):
+        res = checklist.evaluate(BODY, RULES, {}, [], True)
+        self.assertEqual(len(res), 4)
+
+    def test_all_low_checks(self):
+        v = self.verdicts({"a": 0.1, "b": 0.1, "c": 0.1, "d": 0.1, "e": 0.1})
+        self.assertEqual(v["비밀값,"], "check")
+        self.assertEqual(v["원작자("], "check")
+
+    def test_one_high_leaves_item(self):
+        v = self.verdicts({"a": 0.1, "b": 0.5, "c": 0.1, "d": 0.1, "e": 0.1})
+        self.assertEqual(v["비밀값,"], "leave")
+
+    def test_missing_probability_is_unknown(self):
+        v = self.verdicts({"a": 0.1, "b": None, "c": 0.1, "d": 0.1, "e": 0.1})
+        self.assertEqual(v["비밀값,"], "unknown")
+
+    def test_already_checked_is_never_touched(self):
+        v = self.verdicts({"d": 0.9})
+        self.assertEqual(v["Brew"], "already")
+
+    def test_or_files_changed_checks_even_if_high(self):
+        v = self.verdicts({"e": 0.9}, files=["README.md"])
+        self.assertEqual(v["새 맥 "], "check")
+        v = self.verdicts({"e": 0.9}, files=["zshrc"])
+        self.assertEqual(v["새 맥 "], "leave")
+
+    def test_apply_checks_only_flips_unchecked_and_keeps_crlf(self):
+        res = checklist.evaluate(BODY, RULES, {"a": 0.1, "b": 0.1, "c": 0.9, "d": 0.1, "e": 0.9}, [], True)
+        lines = [r[4] for r in res if r[2] == "check"]
+        out = checklist.apply_checks(BODY, lines)
+        self.assertIn("- [x] 비밀값, 토큰, 개인 정보", out)
+        self.assertIn("- [ ] 원작자", out)
+        self.assertIn("- [x] Brewfile", out)
+        self.assertEqual(out.count("\r\n"), BODY.count("\r\n"))
 
 
 if __name__ == "__main__":

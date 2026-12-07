@@ -1,0 +1,28 @@
+{
+  "max_p": 0.2,
+  "questions": {
+    "needs_brewfile_change": "추가된 줄이 Brewfile에 없을 법한 새 도구나 패키지를 설치하거나 호출하는가(brew, cask, mas 대상 포함)? 이미 설치된 기본 명령만 쓰면 해당하지 않는다.",
+    "affects_setup_steps": "이 변경이 새 맥을 세팅하는 절차(brew bundle 후 stow .)를 바꾸거나 새로운 수동 단계를 요구하는가?"
+  },
+  "rules": [
+    {
+      "match": "비밀값, 토큰, 개인 정보",
+      "questions": ["leaks_secret_like", "leaks_personal_id", "leaks_private_host"],
+      "requires_clean_prefilter": true
+    },
+    {
+      "match": "원작자(참고용 원본) 경로나 식별자",
+      "questions": ["leaks_other_author"]
+    },
+    {
+      "match": "Brewfile 변경이 필요하면",
+      "questions": ["needs_brewfile_change"],
+      "or_files_changed": ["Brewfile"]
+    },
+    {
+      "match": "새 맥 세팅 절차",
+      "questions": ["affects_setup_steps"],
+      "or_files_changed": ["README.md"]
+    }
+  ]
+}

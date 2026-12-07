@@ -4,6 +4,7 @@ name: decision-gate
 # 호출 예시는 .github/decision-gate/README.md 참고.
 on:
   pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
   workflow_call:
     inputs:
       provider:
@@ -22,10 +23,14 @@ permissions:
 jobs:
   gate:
     runs-on: ubuntu-latest
+    # 체크리스트 자동 체크와 코멘트에 쓴다. 포크 PR 에서는 토큰이 읽기 전용이라 건너뛴다
+    permissions:
+      contents: read
+      pull-requests: write
     timeout-minutes: 5
     steps:
       - name: PR 저장소 체크아웃
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -33,7 +38,7 @@ jobs:
       # 게이트 스크립트가 없는 저장소(호출하는 쪽)는 dotfiles 에서 스크립트만 받아 온다
       - name: 게이트 스크립트 받기
         if: hashFiles('.github/decision-gate/gate.py') == ''
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: chan99k/dotfiles
           ref: chan99k
@@ -45,6 +50,9 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GITHUB_TOKEN: ${{ github.token }}
           DECISION_PROVIDER: ${{ inputs.provider || 'google' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

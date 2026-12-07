@@ -19,6 +19,26 @@ diff(추가된 줄) -> 정규식 검사 -> 어댑터(google | openai) -> 임계�
 임계값(p yes): 0.7 이상 warn, 0.3 이상 review, 미만 ok. 환경 변수 `DECISION_WARN`, `DECISION_REVIEW` 로 바꾼다.
 시범 기간이 끝나면 라벨 데이터로 임계값을 맞춘 뒤 막는 게이트로 올릴지 정한다.
 
+## PR 본문 체크리스트 자동 체크
+
+저장소마다 체크리스트가 다르므로 항목 문구는 PR 템플릿이, 항목과 질문의 연결은 그 저장소의
+`.github/decision-gate/checklist.json` 이 가진다. 이 파일이 없는 저장소는 이 기능을 건너뛴다.
+
+| 필드 | 뜻 |
+|---|---|
+| `rules[].match` | PR 본문 `- [ ]` 줄에 들어 있는 문구. 연결 안 된 항목은 건드리지 않는다 |
+| `rules[].questions` | 이 항목을 판정할 질문 이름. 모두 p(yes)가 `max_p`(기본 0.2) 미만이면 자동 체크 |
+| `rules[].or_files_changed` | 질문이 높게 나와도 이 파일이 함께 바뀌었으면 체크 (예: Brewfile) |
+| `rules[].requires_clean_prefilter` | 정규식 검사가 깨끗해야 체크 |
+| `questions` | 기본 질문 외에 이 저장소가 추가하는 질문 |
+
+- 자동 체크는 `[ ]` 를 `[x]` 로 바꾸는 방향만 한다. 이미 체크된 항목을 풀지 않는다
+- 체크하지 않은 항목은 PR 코멘트 한 개(`<!-- decision-gate -->` 표시)에 근거와 함께 갱신해서 적는다
+- 모델 응답이 없거나 거부되면 `unknown` 이고, 체크하지 않는다
+- 호출하는 저장소의 caller 워크플로에는 `pull-requests: write` 권한이 필요하다
+- 본문은 사람이 쓴 신뢰할 수 없는 데이터라 모델에 보내지 않는다. 판정 입력은 diff 와 변경 파일 목록뿐이다
+- 사람이 같은 순간에 본문을 수정하면 나중에 쓴 쪽이 이긴다
+
 ## 키 등록
 
 값은 대화나 파일에 남기지 않고, 맥에서 직접 등록한다.
@@ -39,6 +59,7 @@ name: decision-gate
 on: pull_request
 permissions:
   contents: read
+  pull-requests: write
 jobs:
   gate:
     uses: chan99k/dotfiles/.github/workflows/decision-gate.yml@chan99k
