@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""yt-gemini: 공개 YouTube 영상 1건을 Gemini API 에 video 입력으로 보내 설명을 캐시에 저장한다.
+사용: yt-gemini <video_id 또는 YouTube URL> [--model 모델]
+키는 키체인 서비스 c9k-workspace-api-key 에서만 읽고 어디에도 출력하지 않는다.
+종료 코드: 0 성공 / 2 입력 오류 / 3 키 읽기 실패 / 4 API 오류(402, 403, 404 등) / 5 일시 오류(429, 503) 재시도 후에도 실패"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime
+
+SERVICE = "c9k-workspace-api-key"
+URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
+OUT = os.path.expanduser("~/.cache/yt-insight/gemini")
+DEFAULT_MODEL = os.environ.get("YT_GEMINI_MODEL", "gemini-3.5-flash")
+PROMPT = (
+    "Describe this public YouTube video in order, using timestamps (mm:ss). "
+    "Then list every technical claim exactly as spoken (versions, numbers, API or tool names), "
+    "each with its timestamp. Base everything on the video audio, not only on the title or description. "
+    "Mark anything unclear as [unclear]. If you cannot access the audio, say so instead of guessing."
+)
+ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
+
+
+def video_id(arg):
+    if ID.match(arg):
+        return arg
+    m = re.search(r"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])", arg)
+    return m.group(1) if m else None
+
+
+def read_key():
+    r = subprocess.run(["security", "find-generic-password", "-s", SERVICE, "-w"],
+                       capture_output=True, text=True)
+    key = r.stdout.strip()
+    return key if r.returncode == 0 and key else None
+
+
+def call(key, model, vid):
+    body = {"model": model, "input": [
+        {"type": "text", "text": PROMPT},
+        {"type": "video", "uri": "https://www.youtube.com/watch?v=" + vid},
+    ]}
+    req = urllib.request.Request(
+        URL, data=json.dumps(body).encode(), method="POST",
+        headers={"Content-Type": "application/json", "x-goog-api-key": key,
+                 "Api-Revision": "2026-05-20"})
+    try:
+        with urllib.request.urlopen(req, timeout=170) as r:
+            return r.status, r.read().decode(), r.headers
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode(), e.headers
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("video")
+    ap.add_argument("--model", default=DEFAULT_MODEL)
+    a = ap.parse_args()
+    vid = video_id(a.video)
+    if not vid:
+        print("FAIL: video_id 형식이 아님", file=sys.stderr)
+        return 2
+    key = read_key()
+    if not key:
+        print("FAIL: 키체인에서 키를 읽지 못함", file=sys.stderr)
+        return 3
+    for attempt in (1, 2):
+        status, text, hdr = call(key, a.model, vid)
+        if status in (429, 503) and attempt == 1:
+            ra = hdr.get("Retry-After", "30")
+            time.sleep(min(int(ra) if ra.isdigit() else 30, 60))
+            continue
+        break
+    text = text.replace(key, "***")
+    if status in (429, 503):
+        print("FAIL: 일시 오류", status, file=sys.stderr)
+        return 5
+    if status != 200:
+        print("FAIL: API", status, text[:300], file=sys.stderr)
+        return 4
+    d = json.loads(text)
+    parts = [c["text"] for s in d.get("steps", []) if s.get("type") == "model_output"
+             for c in s.get("content", []) if c.get("type") == "text"]
+    if not parts:
+        print("FAIL: 응답에 본문이 없음", file=sys.stderr)
+        return 4
+    os.makedirs(OUT, mode=0o700, exist_ok=True)
+    path = os.path.join(OUT, vid + ".md")
+    head = (f"video_id: {vid}\nmodel: {a.model}\nsaved: {datetime.now():%Y-%m-%d %H:%M}\n"
+            f"usage: {json.dumps(d.get('usage', {}), ensure_ascii=False)}\n"
+            "source: model description of the video audio, not a transcript\n---\n")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(head + "\n".join(parts) + "\n")
+    print(path)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
