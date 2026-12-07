@@ -320,6 +320,11 @@
       "연결고리 찾는 중"
     ]
   },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
   "alwaysThinkingEnabled": false,
   "effortLevel": "medium",
   "autoCompactWindow": 300000,
