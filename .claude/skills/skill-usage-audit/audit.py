@@ -21,7 +21,7 @@ SKILLS_DIR = CLAUDE_HOME / "skills"
 ARCHIVE_LEDGER = SKILLS_DIR / "_archive" / "ARCHIVED.json"
 
 
-DOTFILES_SKILLS = Path.home() / "dotfiles" / ".claude" / "skills"
+DOTFILES_SKILLS = Path(os.environ.get("DOTFILES", Path.home() / "workspace" / "infra" / "dotfiles")) / ".claude" / "skills"
 AGENTS_SKILLS = Path.home() / ".agents" / "skills"
 
 
