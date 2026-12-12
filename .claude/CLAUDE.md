@@ -178,21 +178,22 @@ Reserve Bash for: git commands, build tools (gradle, npm), process management, a
 ## Browser Selection
 
 <browser_selection>
-The human's default browser is Dia. The agent's default browser is ego lite.
-These are independent: the `ego-browser` CLI talks to ego lite directly and never
-consults macOS LaunchServices.
+The human's default browser is Dia. The agent's default browser is Aside.
+These are independent: the `aside` CLI drives the user's own signed-in browser and
+never consults macOS LaunchServices.
 
-- Do browser work through the `/ego-browser` skill. Do not load the
-  claude-in-chrome MCP tools or the Playwright MCP tools. The user's logged-in
-  sessions live only in ego lite, so no other browser can reach an authenticated
-  screen.
+- Do all browser work through the Aside browser (the `aside-browser` skill, the
+  `aside` CLI, or the Aside MCP). Run `aside guide` before first use. Do not use
+  the ego browser (`/ego-browser`, `ego-browser` CLI), the claude-in-chrome MCP
+  tools, or the Playwright MCP tools. If Aside is unavailable or cannot finish the
+  task, say so before using a fallback.
 - Do not open pages with `open <url>` or `open <file>.html`. The `http`, `https`,
   and `public.html` handlers all resolve to Dia, so this opens a window the agent
   cannot drive. Use it only when the point is to show the user something, and say
   in the reply that Dia will open.
 - The `--web` flags of `gh` (`gh pr create --web`, `gh repo view --web`) reach Dia
   for the same reason. When the agent must keep operating the page, get the URL
-  and open it with ego-browser instead.
+  and open it with Aside instead.
 - Do not set `$BROWSER`. It is shell-wide, so it would also redirect commands the
   user types by hand and break the "human uses Dia" half of this split.
 </browser_selection>
