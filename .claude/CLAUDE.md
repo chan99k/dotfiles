@@ -142,6 +142,7 @@ When creating git commits with Korean (or any non-ASCII) messages:
 <pr_body>
 PR 본문 작성 시 `~/.claude/skills/planning/guides/pr-message.md` 가이드를 준수한다.
 
+- 다이어그램: 변경이 여러 계층에 걸치거나 런타임 경로가 새로 생기면 `pr-diagram` 스킬로 Summary 아래에 최대 2개(0개도 정상)
 - Scale Decision: diff 크기에 따라 섹션 선택 (소 < 100줄 / 중 100-500줄 / 대 500줄+)
 - 해당 없는 섹션은 삭제 (빈 섹션 금지)
 - 정성적 동기(Motivation) 우선, 측정치는 보조 자료
