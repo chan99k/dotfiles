@@ -3,7 +3,7 @@
 When I ask you to create a workthrough file (개정 2026-09-07: 신볼트 규약에 정합):
 
 Where:
-* directory: `{OBSIDIAN_VAULT}/raw/inbox` (= /Users/chan99/chan99k-workspace/vault/raw/inbox)
+* directory: `{OBSIDIAN_VAULT}/raw/inbox` (= /Users/chan99/workspace/vault/raw/inbox)
 
 Naming:
 - 검색어 기반 파일명. "어 이런거 있지 않았나" 할 때 떠오르는 단어를 그대로 넣는다
@@ -204,13 +204,15 @@ never consults macOS LaunchServices.
 <path_constants>
 Frequently used paths — reference these instead of hardcoding full paths:
 
-- **OBSIDIAN_VAULT**: `/Users/chan99/chan99k-workspace/vault` - "옵시디언 볼트"는 항상 여기를 가리킨다.
-  정본(2026-11-17 경로 변경). 폴더 규약은 `{OBSIDIAN_VAULT}/CLAUDE.md` 가 갖는다
+- **OBSIDIAN_VAULT**: `/Users/chan99/workspace/vault` - "옵시디언 볼트"는 항상 여기를 가리킨다.
+  정본(2026-11-17 경로 변경, 2026-12-12 워크스페이스 폴더명 변경 반영). 폴더 규약은
+  `{OBSIDIAN_VAULT}/CLAUDE.md` 가 갖는다
   (`raw/` 미검증, `knowledge/` 검증 통과, `maps/` MOC, `data/` metric 원본, `scripts/`)
 - **OBSIDIAN_INBOX**: `{OBSIDIAN_VAULT}/raw/inbox`
-- **LEGACY_VAULT**: `/Users/chan99/chan99k-workspace/chan99k's vault` - 구볼트.
-  기존 산출물이 남아 있으나 새 문서의 행선지가 아니다
-- **WORKSPACE**: `/Users/chan99/chan99k-workspace`
+- **LEGACY_VAULT**: `/Users/chan99/Library/Mobile Documents/iCloud~md~obsidian/Documents/chan99k's vault` -
+  구볼트. 워크스페이스로 따라오지 않고 iCloud 에 남았다. 노트는 한 단계 더 안쪽
+  (`chan99k's vault/chan99k's vault/`)에 있고 `.md` 3개뿐이다. 새 문서의 행선지가 아니다
+- **WORKSPACE**: `/Users/chan99/workspace`
 </path_constants>
 
 ## Atlassian Site Double-Check
