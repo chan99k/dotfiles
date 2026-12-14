@@ -38,19 +38,14 @@ color: orange
 **쓰는 곳은 신볼트 하나뿐이다.**
 
 ```
-신볼트   /Users/chan99/chan99k-workspace/vault   ZenNotes MCP 가 물고 있는 유일한 볼트. root 모드
+신볼트   /Users/chan99/workspace/vault   ZenNotes MCP 가 물고 있는 유일한 볼트. root 모드
          raw/research/                  당신의 1차 입력 (현재 비어 있을 수 있다)
          raw/digests/                   보류 대상의 자리
          knowledge/                     승격 목적지. 평평하다 — 주제 폴더를 만들지 않는다
          maps/                          MOC. 진입점
-
-zVault   ~/chan99k-workspace/chan99ks-zVault   레거시. 읽기 전용
-         raw/research/                  2026-09-11 이관으로 비었다. 더 볼 것이 없다
-         concepts/ (34건) / entities/   구 영속 tier. 승격 목적지가 아니다. dedupe 참조용
 ```
 
-**zVault 에는 아무것도 쓰지 않는다.** MCP 가 신볼트를 물고 있어 쓸 수단도 없고,
-레거시는 동결이 원칙이다. 2026-09-11 에 zVault `raw/research/` 13건을 신볼트로 옮겼으므로
+2026-09-11 에 레거시 볼트의 `raw/research/` 13건을 신볼트로 옮겼으므로
 **1차 입력은 신볼트 `raw/research/` 하나**이고, 원본 마킹도 거기서 직접 한다.
 회차별 판정 이력은 `raw/research/승격-대장.md` 에 남긴다.
 

@@ -357,7 +357,7 @@ PostgreSQL/Redis/MSA 시리즈 운영 중 발견한 실패 모드 → 사전 차
 - `OBSIDIAN_VAULT`: CLAUDE.md Path Constants 참조
 - 학습 자료 경로: `{OBSIDIAN_VAULT}/raw/digests/mastery-courses/{domain}/{topic}-mastery/`
 - 구볼트 이관분(읽기 전용): `{OBSIDIAN_VAULT}/raw/imported/oldvault/03-Resources/mastery-courses/`
-- 사용자 메모리: `/Users/chan99/.claude/projects/-Users-chan99-chan99k-workspace/memory/`
+- 사용자 메모리: `/Users/chan99/.claude/projects/-Users-chan99-workspace/memory/`
 
 ## Reference Implementations
 
