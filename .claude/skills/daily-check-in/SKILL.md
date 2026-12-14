@@ -23,7 +23,7 @@ description: |
 프로젝트 횡단 정보라 **허브 섹션·허브 채널에만** 담는다.
 
 > **왜 활성 프로젝트까지 보나**: remember는 세션이 실행된 디렉터리의 `.remember/`에
-> 기록된다. 허브(`chan99k-workspace/`)에서 연 세션은 허브 `.remember`만 보지만,
+> 기록된다. 허브(`workspace/`)에서 연 세션은 허브 `.remember`만 보지만,
 > 실제 코드 작업은 각 `projects/{name}/.remember/`에 흩어진다. 허브만 읽으면
 > 프로젝트 작업이 통째로 누락된다.
 
@@ -65,7 +65,7 @@ webhook을 만들 필요가 없다**. 봇 토큰은 `chat.postMessage` API로 �
 
 ## Paths (variables)
 
-먼저 아래 변수를 해석한다. `$WORKSPACE`가 미설정이면 `$HOME/chan99k-workspace`로
+먼저 아래 변수를 해석한다. `$WORKSPACE`가 미설정이면 `$HOME/workspace`로
 기본값 처리한다. 자동 메모리 경로는 Claude Code 인코딩(경로 `/`→`-`)으로 계산한다.
 
 **소스 집합 = 허브 `.remember` + 활성 프로젝트 `.remember`.** 활성 프로젝트는
@@ -73,7 +73,7 @@ manifest를 손으로 관리하지 않고 **mtime으로 자동 판정**한다: `
 **최근 5일 내 수정된** 프로젝트만 채택한다(나머지 수십 개 stale 폴더는 자동 배제).
 
 ```bash
-WORKSPACE="${WORKSPACE:-$HOME/chan99k-workspace}"
+WORKSPACE="${WORKSPACE:-$HOME/workspace}"
 HUB_RD="$WORKSPACE/.remember"
 MEM="$HOME/.claude/projects/$(echo "$WORKSPACE" | sed 's#/#-#g')/memory/MEMORY.md"
 
