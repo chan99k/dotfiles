@@ -193,8 +193,8 @@ sequenceDiagram
 
 | 상수 | 경로 | 사용처 |
 |------|------|--------|
-| `OBSIDIAN_VAULT` | `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/chan99k's vault/chan99k's vault` | Skills, Commands |
-| `OBSIDIAN_INBOX` | `{OBSIDIAN_VAULT}/00-Inbox` | workthrough, inbox-triage |
+| `OBSIDIAN_VAULT` | `~/workspace/vault` | Skills, Commands |
+| `OBSIDIAN_INBOX` | `{OBSIDIAN_VAULT}/raw/inbox` | workthrough, inbox-triage |
 | `WORKSPACE` | `~/workspace` | 프로젝트 symlink 허브 |
 | `DOTFILES` | `~/workspace/infra/dotfiles` | 설정 파일 저장소 |
 
