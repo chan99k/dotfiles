@@ -1,0 +1,132 @@
+#!/usr/bin/env bash
+# stow 배포 상태 점검. 읽기만 한다 (stow --no 시뮬레이션 + 링크 조회).
+#
+# 실행: ~/.local/bin/stow-check [-d 레포경로] [-t 대상경로]
+#
+# 왜 필요한가:
+#   stow 는 all-or-nothing 이라 충돌 1건이 전체 배포를 되돌린다. 그 중단은
+#   경고 몇 줄로 끝나므로, 레포에 머지된 새 항목이 배포되지 않은 채 남는다.
+#   2026-12-14 에 pr-diagram 스킬이 routine-gate 권한 충돌 때문에 미배포로
+#   남아 있었고, 사용자가 지적하기 전까지 아무도 알아채지 못했다.
+#
+# 검사 3종:
+#   1. 충돌      stow 가 중단될 자리. stow --no 의 종료 코드와 출력을 그대로 보인다
+#   2. 미배포    레포에 있으나 대상에 링크가 없다. stow 가 LINK:/MKDIR: 로 보고한다
+#   3. 끊긴 링크 대상의 링크가 레포를 가리키는데 그 파일이 없다.
+#                stow 는 이것을 보고하지 않는다 (restow 를 해야 정리된다)
+#
+# 종료 코드: 0 문제 없음, 1 문제 있음, 2 점검 불가(stow 없음, 레포 없음)
+
+set -uo pipefail
+
+REPO="${HOME}/workspace/infra/dotfiles"
+TARGET="${HOME}"
+
+while getopts "d:t:h" opt; do
+  case "$opt" in
+    d) REPO="$OPTARG" ;;
+    t) TARGET="$OPTARG" ;;
+    h) sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "사용법: $0 [-d 레포경로] [-t 대상경로]" >&2; exit 2 ;;
+  esac
+done
+
+# --- 전제 확인 -------------------------------------------------------------
+
+command -v stow >/dev/null 2>&1 || {
+  echo "점검 불가: stow 가 없다. brew install stow" >&2
+  exit 2
+}
+[ -d "$REPO" ] || {
+  echo "점검 불가: 레포가 없다 - $REPO" >&2
+  exit 2
+}
+[ -d "$TARGET" ] || {
+  echo "점검 불가: 대상이 없다 - $TARGET" >&2
+  exit 2
+}
+
+REPO="$(cd "$REPO" && pwd -P)"
+TARGET="$(cd "$TARGET" && pwd -P)"
+
+problems=0
+
+# --- 1, 2. stow 시뮬레이션 --------------------------------------------------
+# --no 는 파일시스템을 건드리지 않는다. 충돌이면 0 이 아닌 코드로 끝난다.
+
+sim_out="$(cd "$REPO" && stow --no -v --target="$TARGET" . 2>&1)"
+sim_rc=$?
+
+# 시뮬레이션 모드 고지는 정상 출력이라 뺀다.
+sim_body="$(printf '%s\n' "$sim_out" | grep -v 'simulation mode so not modifying')"
+
+if [ "$sim_rc" -ne 0 ]; then
+  echo "[충돌] stow 가 중단된다. 이 상태로는 아무것도 배포되지 않는다."
+  printf '%s\n' "$sim_body" | sed 's/^/  /'
+  echo
+  echo "  해결: 충돌 대상이 레포 사본과 같은 내용인지 먼저 확인한다."
+  echo "        내용과 권한이 모두 같으면 대상쪽 실파일을 지우고 다시 stow 한다."
+  echo "        권한이 다르면 레포쪽을 정본으로 삼아 맞춘 뒤에 지운다."
+  echo
+  problems=1
+else
+  pending="$(printf '%s\n' "$sim_body" | grep -E '^(LINK|MKDIR|UNLINK):' || true)"
+  if [ -n "$pending" ]; then
+    n="$(printf '%s\n' "$pending" | wc -l | tr -d ' ')"
+    echo "[미배포] 레포에 있으나 대상에 반영되지 않은 항목 ${n}건."
+    printf '%s\n' "$pending" | sed 's/^/  /'
+    echo
+    echo "  해결: cd $REPO && stow ."
+    echo
+    problems=1
+  fi
+fi
+
+# --- 3. 끊긴 링크 -----------------------------------------------------------
+# 레포에서 파일이 지워져도 대상의 링크는 남는다. stow 는 이것을 보고하지 않는다.
+#
+# 스캔 범위를 레포가 실제로 만드는 자리로 한정한다. 레포의 디렉터리마다 대상의
+# 같은 자리를 깊이 1로만 본다. 대상쪽을 깊게 훑으면 ~/Library 처럼 레포와 무관한
+# 큰 트리에 들어가 몇 분이 걸린다 (2026-12-14 에 실제로 걸렸다).
+
+repo_base="$(basename "$REPO")"
+broken=""
+
+while IFS= read -r d; do
+  rel="${d#./}"
+  if [ "$rel" = "." ]; then dest="$TARGET"; else dest="$TARGET/$rel"; fi
+  [ -d "$dest" ] || continue
+  while IFS= read -r link; do
+    [ -z "$link" ] && continue
+    [ -e "$link" ] && continue          # 대상 파일이 살아 있다
+    # 레포를 가리키는 링크만 우리 책임이다.
+    case "$(readlink "$link")" in
+      *"$repo_base"*) broken="${broken}${link}
+" ;;
+    esac
+  done < <(find "$dest" -maxdepth 1 -type l 2>/dev/null)
+done < <(cd "$REPO" && find . -type d -not -path './.git/*' -not -name .git)
+
+if [ -n "$broken" ]; then
+  n="$(printf '%s' "$broken" | grep -c .)"
+  echo "[끊긴 링크] 대상이 사라진 링크 ${n}건. 레포에서 지워졌는데 링크가 남았다."
+  printf '%s' "$broken" | sed 's/^/  /'
+  echo
+  echo "  해결: 먼저 그 경로가 .stow-local-ignore 에 걸리는지 본다."
+  echo "        안 걸리면 stow 가 관리하는 링크다: cd $REPO && stow -R ."
+  echo "        걸리면 stow 가 손대지 않는 잔존물이라 손으로 지운다."
+  echo "        (레포가 옮겨지기 전 경로를 가리키는 옛 링크가 대개 여기 속한다)"
+  echo
+  problems=1
+fi
+
+# --- 보고 -------------------------------------------------------------------
+
+if [ "$problems" -eq 0 ]; then
+  echo "이상 없음. 레포와 대상이 일치한다."
+  echo "  레포: $REPO"
+  echo "  대상: $TARGET"
+  exit 0
+fi
+
+exit 1
