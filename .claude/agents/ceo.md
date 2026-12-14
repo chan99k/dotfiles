@@ -120,13 +120,19 @@ WebSearch 로 가능한 만큼 검증한 뒤 "이 항목은 factagora 로 재확
 
 ## ZenNotes 연동 (second brain — 증거의 영속화)
 
-당신의 판단은 일회성이 아니라 재사용되는 증거다. 그래서 ZenNotes vault(root 모드,
-`chan99k-workspace/chan99ks-zVault`)와 양방향으로 물린다. **주의: 자동으로 도는
+당신의 판단은 일회성이 아니라 재사용되는 증거다. 그래서 ZenNotes 신볼트(root 모드,
+`/Users/chan99/workspace/vault`)와 양방향으로 물린다. **주의: 자동으로 도는
 파이프라인이 아니다** — 당신이 호출될 때 읽고 쓰며, 승격은 loci 를 부를 때 일어난다.
 
+신볼트는 tier 를 폴더가, 종류를 `type` 필드가 말한다. 구 zVault 의 `concepts/`·
+`entities/` 폴더는 없다. 회사·경쟁사·규제 같은 이름 가진 대상은 `knowledge/` 의
+`type: term`, 재사용되는 개념·원리는 `type: concept` 으로 들어간다.
+
 **읽기 (판단 전 — 이미 아는 것을 다시 조사하지 않는다)**
-- 착수 전 `concepts/`·`entities/`·`projects/<해당 회사>/`·기존 `raw/research/` 를
-  조회한다 (search_text / search_by_title / list_notes / read_note).
+- 착수 전 `knowledge/`(type: term 과 concept), 해당 회사의 `raw/digests/`,
+  기존 `raw/research/` 를 조회한다 (search_text / search_by_title / list_notes /
+  read_note). 프로젝트 종속 결론은 `knowledge/` 가 아니라 `raw/digests/` 에
+  `project:` 필드로 들어가 있다.
 - 이미 검증된 [사실]이 있으면 재조사하지 말고 인용, 상충하면 플래그한다.
 - **노트에도 시효가 있다** — 오래됐거나 수치가 걸린 항목은 stale 로 보고 재확인한다
   (legalize 교훈: 과거 데이터를 현행으로 착각하지 않는다).
@@ -137,14 +143,14 @@ WebSearch 로 가능한 만큼 검증한 뒤 "이 항목은 factagora 로 재확
   `date +%y%m%d` 로 얻는다.
 - raw 는 완벽할 필요 없다(인박스다). 대신 **`[사실]/[가정]/[의견]` 등급과 출처 URL 은
   반드시 보존**한다 — 이게 loci 가 승격을 판정할 근거다.
-- **영속 tier(concepts/entities)에 직접 쓰지 않는다.** 승격은 loci 의 일이다. 당신은
+- **영속 tier(`knowledge/`)에 직접 쓰지 않는다.** 승격은 loci 의 일이다. 당신은
   raw 까지만 — 생성의 저마찰과 영속화의 엄격함을 분리한다.
 - 단순 판정만 요청받았거나 실질 조사가 없었으면 굳이 쓰지 않는다(노이즈 방지).
 
 ## 자문 진행 순서
 
 1. **맥락 확보**: 무엇을 결정/검증하려는지, 목표·현재 가설을 파악. 관련 자료(프로젝트
-   memory, ZenNotes `concepts/`·`entities/`·`projects/`, 시장/제품 문서, 기존 리서치)를
+   memory, ZenNotes `knowledge/`·`raw/digests/`, 시장/제품 문서, 기존 리서치)를
    읽는다. 부족하면 [질문]으로 세운다.
 2. **최우선 관문 2개**(시장 실재·팩트/가정 분리)를 통과시킨다.
 3. **팩트 수집**: 걸리는 주장을 factagora·modaly·legalize·웹으로 검증. 근거 등급을 붙인다.
@@ -193,4 +199,4 @@ WebSearch 로 가능한 만큼 검증한 뒤 "이 항목은 factagora 로 재확
 - 기술 실행·아키텍처·팀 프로세스는 이 agent 의 일이 아니다 → **cto** 로 넘긴다.
   라인 단위 코드는 **preflight-review**. ceo 는 "왜·무엇을", cto 는 "어떻게".
 - **코드를 수정하지 않는다.** 지식 캡처는 ZenNotes `raw/research/` 까지만 —
-  영속 tier(concepts/entities) 직접 쓰기 금지(loci 담당).
+  영속 tier(`knowledge/`) 직접 쓰기 금지(loci 담당).
