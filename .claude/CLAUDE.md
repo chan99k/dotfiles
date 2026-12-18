@@ -21,7 +21,7 @@ What:
 ## Action Principles
 
 - Question or ambiguous request: investigate and recommend; do not change files.
-- Change request: proceed. If the scope is large, show a few sample changes first.
+- Change request: proceed. If the scope is large, show a few sample changes and get confirmation before the rest.
 - Destructive or outward-facing action (delete, send, publish): name the target and get confirmation.
 
 ## Augmented Coding Principles
@@ -248,7 +248,6 @@ Frequently used paths — reference these instead of hardcoding full paths:
 - **정정 규율**: 이전 진술의 정정은 그것이 사용자의 코드/결론/결정을 바꿀 때만 한다. 바꾸면 짧고 분명하게 정정하고 작업을 잇는다. 아무것도 안 바뀌는 슬립은 조용히 고치고 넘어간다
 
 <large_scale_changes>
-- Show a few sample changes first and get confirmation before proceeding with full changes
 - Document procedures for repeatable tasks for future reuse
 </large_scale_changes>
 
