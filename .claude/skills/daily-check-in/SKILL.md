@@ -191,12 +191,12 @@ ToolSearch로 `mcp__zennotes__list_tasks`를 로드한다. 실패하면 **조용
 
 ### 3.6 vault research 적체 시 loci 백그라운드 실행 (13건 이상일 때만)
 
-`~/vault/raw/research/` 에 아직 한 번도 검토되지 않은 노트가 **13건 이상** 쌓였으면
+`{OBSIDIAN_VAULT}/raw/research/` 에 아직 한 번도 검토되지 않은 노트가 **13건 이상** 쌓였으면
 `loci` 에이전트를 **백그라운드로** 띄운다. 브리핑은 loci 를 기다리지 않고 4~7단계를
 그대로 진행한다. 13건 미만이면 실행하지 않고 건수만 브리핑에 적는다.
 
 ```bash
-V="$HOME/vault/raw/research"
+V="$HOME/workspace/vault/raw/research"
 UNREVIEWED=0
 for f in "$V"/*.md; do
   [ -e "$f" ] || continue
@@ -225,7 +225,7 @@ echo "research 미검토: $UNREVIEWED (loci 기준 13)"
 13건 이상이면 Agent 도구로 `subagent_type: loci` 를 백그라운드로 호출한다. 프롬프트에는
 다음을 담는다.
 
-- 대상: `~/vault/raw/research/` 의 미검토 노트(위 루프로 센 것). 그리고
+- 대상: `{OBSIDIAN_VAULT}/raw/research/` 의 미검토 노트(위 루프로 센 것). 그리고
   `raw/research/승격-대장.md` 마지막 회차의 "후속 처리" 절에 다음 회차로 미룬 항목이
   있으면 함께 처리한다
 - 규칙: raw 원본은 지우지 않고 마커만 단다, `[가정]`을 `[사실]`로 올리지 않는다,

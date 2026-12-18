@@ -22,7 +22,7 @@ project/filename and stop.
 
 ### Phase 1 — Gather
 Ask only for what's missing (skip anything already in context). Target:
-project name (lowercase, for frontmatter `project:` and filename prefix) + topic keywords
+project name (lowercase, for frontmatter `project:`) + topic keywords
 (what the user would search for later) + one-line topic; timeline (timestamps if any); key
 findings and which prior assumptions were wrong; decisions made + the rejected options;
 before/after numbers + how they were measured; what could NOT be done/measured.
