@@ -21,6 +21,9 @@ outcome.
 - Strip the shared package prefix from file paths.
 - Do not count mermaid source, code fences or tables toward any PR prose length limit.
 - Use plain ASCII punctuation in ASCII diagrams. No unicode arrows, no em dash.
+- Text inside an ASCII code fence is English only. Write the Korean explanation
+  outside the fence. GitHub draws Korean at a width other than two columns, so
+  Korean inside a fence breaks the alignment. This rule does not apply to mermaid.
 
 ## Section menu
 
