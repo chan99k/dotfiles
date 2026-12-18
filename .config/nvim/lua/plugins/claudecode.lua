@@ -6,7 +6,8 @@ return {
     dependencies = { "folke/snacks.nvim" },
     config = true,
     keys = {
-      { "<leader>A", nil, desc = "Claude Code" },
+      -- 그룹 이름용. nil 이면 첫 로드 때 Space A 가 기본 동작(A = 줄 끝 입력)으로 샌다
+      { "<leader>A", "", desc = "+Claude Code" },
       { "<leader>Ac", "<cmd>ClaudeCode<cr>", desc = "Toggle Claude" },
       { "<leader>Af", "<cmd>ClaudeCodeFocus<cr>", desc = "Focus Claude" },
       { "<leader>Ar", "<cmd>ClaudeCode --resume<cr>", desc = "Resume Claude" },
