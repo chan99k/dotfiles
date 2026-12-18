@@ -1,6 +1,6 @@
 ---
 name: youtube-obsidian-summarizer
-description: Use this agent when you need to create a detailed Korean markdown document for Obsidian from a YouTube video URL and transcript. This agent specializes in transforming YouTube content into well-structured, Obsidian-optimized Korean documentation with proper formatting, hierarchical tags, and PARA methodology.\n\nExamples:\n- <example>\n  Context: User wants to create an Obsidian note from a YouTube video about programming concepts.\n  user: "이 YouTube 영상을 정리해줘: https://youtube.com/watch?v=xxx [transcript provided]"\n  assistant: "YouTube 영상 내용을 Obsidian에 적합한 형태로 정리하기 위해 youtube-obsidian-summarizer agent를 사용하겠습니다."\n  <commentary>\n  Since the user provided a YouTube URL and transcript for detailed summarization in Obsidian format, use the youtube-obsidian-summarizer agent.\n  </commentary>\n</example>\n- <example>\n  Context: User needs to document a technical tutorial from YouTube.\n  user: "이 영상 transcript를 옵시디안 노트로 만들어줘"\n  assistant: "youtube-obsidian-summarizer agent를 실행하여 영상 내용을 체계적인 Obsidian 문서로 변환하겠습니다."\n  <commentary>\n  The user explicitly requests converting YouTube transcript to Obsidian note format, triggering the youtube-obsidian-summarizer agent.\n  </commentary>\n</example>
+description: Turns a YouTube URL and its transcript into a detailed Korean Obsidian note. Use when the user asks to summarize or organize a YouTube video as an Obsidian note.
 model: opus
 color: pink
 ---
