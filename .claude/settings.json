@@ -1,25 +1,35 @@
 {
   "env": {
-    "MAX_THINKING_TOKENS": "16000",
-    "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "16384",
     "BASH_DEFAULT_TIMEOUT_MS": "120000",
     "BASH_MAX_TIMEOUT_MS": "600000",
-    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-4-5-20250929",
-    "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
     "CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR": "1",
-    "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD": "1"
+    "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD": "1",
+    "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "16384",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5",
+    "IMPECCABLE_NO_TELEMETRY": "1",
+    "MAX_THINKING_TOKENS": "16000",
+    "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
+    "OTEL_LOGS_EXPORTER": "otlp",
+    "OTEL_METRICS_EXPORTER": "none",
+    "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf",
+    "OTEL_EXPORTER_OTLP_ENDPOINT": "http://localhost:4318",
+    "OTEL_LOG_TOOL_DETAILS": "1"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
   },
   "permissions": {
     "allow": [
       "Read",
       "Glob",
       "Grep",
-      "Bash",
       "WebSearch",
       "Edit",
       "Write",
       "Bash(ln:*)",
-      "Bash(/Users/chan99/chan99k-workspace/scripts/health-check.sh:*)",
       "Bash(echo:*)",
       "mcp__things__get_logbook",
       "mcp__things__get_recent",
@@ -30,11 +40,9 @@
       "Bash(cd:*)",
       "WebFetch(domain:spring.io)",
       "Bash(find:*)",
-      "Bash(python3:*)",
       "Bash(open:*)",
       "Bash(xargs -I {} basename {})",
       "Bash(test:*)",
-      "Bash(bash:*)",
       "Bash(fc-list:*)",
       "Bash(do echo:*)",
       "Bash(cp:*)",
@@ -42,33 +50,9 @@
       "Bash(do:*)",
       "Bash(command:*)",
       "mcp__things__add_todo",
-      "Bash(rm:*)",
       "Bash(stow:*)",
       "WebFetch(domain:team-201-giftify.atlassian.net)",
       "WebFetch(domain:ghostty.org)",
-      "mcp__plugin_serena_serena__activate_project",
-      "mcp__plugin_serena_serena__list_dir",
-      "mcp__plugin_serena_serena__read_file",
-      "mcp__plugin_serena_serena__find_file",
-      "mcp__plugin_serena_serena__search_for_pattern",
-      "mcp__plugin_serena_serena__think_about_collected_information",
-      "mcp__plugin_serena_serena__get_symbols_overview",
-      "mcp__plugin_serena_serena__find_symbol",
-      "mcp__plugin_serena_serena__think_about_task_adherence",
-      "mcp__plugin_serena_serena__insert_after_symbol",
-      "mcp__plugin_serena_serena__replace_content",
-      "mcp__plugin_serena_serena__execute_shell_command",
-      "mcp__plugin_serena_serena__think_about_whether_you_are_done",
-      "mcp__plugin_serena_serena__check_onboarding_performed",
-      "mcp__plugin_serena_serena__list_memories",
-      "mcp__plugin_serena_serena__replace_symbol_body",
-      "mcp__plugin_serena_serena__create_text_file",
-      "mcp__plugin_serena_serena__initial_instructions",
-      "mcp__plugin_serena_serena__write_memory",
-      "mcp__plugin_serena_serena__edit_memory",
-      "mcp__plugin_serena_serena__read_memory",
-      "mcp__plugin_serena_serena__find_referencing_symbols",
-      "mcp__plugin_serena_serena__get_current_config",
       "mcp__plugin_playwright_playwright__browser_navigate",
       "mcp__plugin_playwright_playwright__browser_snapshot",
       "mcp__plugin_playwright_playwright__browser_click",
@@ -90,7 +74,6 @@
       "mcp__claude_ai_Vercel__get_deployment_build_logs",
       "mcp__claude_ai_Vercel__get_project",
       "mcp__claude_ai_Excalidraw__export_to_excalidraw",
-      "Skill(code-review:code-review)",
       "WebFetch(domain:docs.tosspayments.com)",
       "WebFetch(domain:m.blog.naver.com)",
       "WebFetch(domain:blog.naver.com)",
@@ -140,7 +123,96 @@
       "WebFetch(domain:vikaspogu.dev)",
       "WebFetch(domain:pkgs.alpinelinux.org)",
       "Skill(plan-eng-review)",
-      "Skill(browse)"
+      "Skill(browse)",
+      "mcp__zennotes__vault_info",
+      "mcp__zennotes__list_folders",
+      "mcp__zennotes__list_notes",
+      "mcp__zennotes__read_note",
+      "mcp__zennotes__search_by_title",
+      "mcp__zennotes__search_text",
+      "mcp__zennotes__search_by_tag",
+      "mcp__zennotes__list_tags",
+      "mcp__zennotes__list_tasks",
+      "mcp__zennotes__list_assets",
+      "mcp__zennotes__backlinks",
+      "mcp__zennotes__create_note",
+      "mcp__zennotes__write_note",
+      "mcp__zennotes__append_to_note",
+      "mcp__zennotes__prepend_to_note",
+      "mcp__zennotes__insert_at_line",
+      "mcp__zennotes__replace_in_note",
+      "mcp__zennotes__create_folder",
+      "mcp__zennotes__rename_note",
+      "mcp__zennotes__rename_folder",
+      "mcp__zennotes__move_note",
+      "mcp__zennotes__duplicate_note",
+      "mcp__zennotes__toggle_task",
+      "mcp__zennotes__archive_note",
+      "mcp__zennotes__unarchive_note",
+      "mcp__zennotes__restore_from_trash",
+      "WebFetch(domain:docs.spring.io)",
+      "WebFetch(domain:docs.awspring.io)",
+      "WebFetch(domain:docs.aws.amazon.com)",
+      "WebFetch(domain:cloud.google.com)",
+      "WebFetch(domain:docs.cloud.google.com)",
+      "WebFetch(domain:kotlinlang.org)",
+      "WebFetch(domain:www.jetbrains.com)",
+      "WebFetch(domain:youtrack.jetbrains.com)",
+      "WebFetch(domain:nextjs.org)",
+      "WebFetch(domain:nx.dev)",
+      "WebFetch(domain:developers.cloudflare.com)",
+      "WebFetch(domain:docs.anthropic.com)",
+      "WebFetch(domain:platform.claude.com)",
+      "WebFetch(domain:code.claude.com)",
+      "WebFetch(domain:supabase.com)",
+      "WebFetch(domain:vaadin.com)",
+      "WebFetch(domain:www.thymeleaf.org)",
+      "WebFetch(domain:www.archunit.org)",
+      "WebFetch(domain:assertj.github.io)",
+      "WebFetch(domain:search.maven.org)",
+      "WebFetch(domain:arxiv.org)",
+      "WebFetch(domain:gvisor.dev)",
+      "WebFetch(domain:www.patternfly.org)",
+      "WebFetch(domain:docs.konsist.lemonappdev.com)",
+      "WebFetch(domain:mappie.tech)",
+      "WebFetch(domain:vladmihalcea.com)",
+      "WebFetch(domain:thorben-janssen.com)",
+      "WebFetch(domain:reflectoring.io)",
+      "WebFetch(domain:rieckpil.de)",
+      "WebFetch(domain:www.arhohuttunen.com)",
+      "WebFetch(domain:jpa-buddy.com)",
+      "WebFetch(domain:www.amitph.com)",
+      "WebFetch(domain:www.logicbig.com)",
+      "WebFetch(domain:martinfowler.com)",
+      "WebFetch(domain:refactoring.com)",
+      "WebFetch(domain:blog.cleancoder.com)",
+      "WebFetch(domain:enterprisecraftsmanship.com)",
+      "WebFetch(domain:www.kamilgrzybek.com)",
+      "WebFetch(domain:herbertograca.com)",
+      "WebFetch(domain:www.codingthearchitecture.com)",
+      "WebFetch(domain:simonbrown.je)",
+      "WebFetch(domain:alistair.cockburn.us)",
+      "WebFetch(domain:www.dddcommunity.org)",
+      "WebFetch(domain:www.domainlanguage.com)",
+      "WebFetch(domain:ddd-practitioners.com)",
+      "WebFetch(domain:dave.cheney.net)",
+      "WebFetch(domain:www.archi-lab.io)",
+      "WebFetch(domain:gojko.net)",
+      "mcp__plugin_linear_linear__list_issues",
+      "mcp__plugin_linear_linear__get_issue",
+      "mcp__plugin_linear_linear__list_projects",
+      "mcp__plugin_linear_linear__get_project",
+      "mcp__plugin_linear_linear__list_teams",
+      "mcp__plugin_linear_linear__get_team",
+      "mcp__plugin_linear_linear__list_documents",
+      "mcp__plugin_linear_linear__get_document",
+      "mcp__plugin_linear_linear__list_comments",
+      "mcp__plugin_linear_linear__list_cycles",
+      "mcp__plugin_linear_linear__list_users",
+      "mcp__plugin_linear_linear__get_user",
+      "mcp__plugin_linear_linear__list_issue_statuses",
+      "mcp__plugin_linear_linear__get_issue_status",
+      "mcp__plugin_linear_linear__search_documentation"
     ],
     "deny": [
       "Bash(rm -rf:*)",
@@ -200,12 +272,53 @@
       "Bash(git push:*)",
       "Bash(gh pr create:*)"
     ],
-    "additionalDirectories": [
-      "/Users/chan99/chan99k-workspace/chan99ks-zVault"
-    ],
-    "defaultMode": "default"
+    "defaultMode": "auto",
+    "additionalDirectories": []
   },
+  "deniedMcpServers": [
+    {
+      "serverName": "claude.ai Vercel"
+    },
+    {
+      "serverName": "claude.ai Canva"
+    },
+    {
+      "serverName": "claude.ai Excalidraw"
+    },
+    {
+      "serverName": "claude.ai Slack"
+    }
+  ],
   "hooks": {
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/context-monitor.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/edit-counter.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh ~/.claude/hooks/herdr-app-osc7501.sh post-tool",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Write|Edit",
@@ -226,21 +339,24 @@
         ]
       }
     ],
-    "PostToolUse": [
+    "SessionStart": [
       {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
         "hooks": [
           {
             "type": "command",
-            "command": "bash ~/.claude/hooks/context-monitor.sh"
+            "command": "bash '/Users/chan99/.claude/hooks/herdr-agent-state.sh' session",
+            "timeout": 10
           }
         ]
       },
       {
-        "matcher": "Edit|Write",
+        "matcher": "^(startup|resume|clear|fork)$",
         "hooks": [
           {
             "type": "command",
-            "command": "bash ~/.claude/hooks/edit-counter.sh"
+            "command": "sh ~/.claude/hooks/herdr-app-osc7501.sh session-start",
+            "timeout": 5
           }
         ]
       }
@@ -253,6 +369,15 @@
             "command": "terminal-notifier -title \"Claude Code - Stop\" -message \"Claude 응답이 완료되었습니다\" -sound default -timeout 30"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh ~/.claude/hooks/herdr-app-osc7501.sh stop",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
@@ -260,32 +385,94 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ~/.claude/hooks/UserPromptSubmit/append_ultrathink.py"
+            "command": "sh ~/.claude/hooks/herdr-app-osc7501.sh prompt",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh ~/.claude/hooks/herdr-app-osc7501.sh perm",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "idle_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh ~/.claude/hooks/herdr-app-osc7501.sh idle-prompt",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh ~/.claude/hooks/herdr-app-osc7501.sh session-end",
+            "timeout": 5
           }
         ]
       }
     ]
   },
+  "worktree": {
+    "baseRef": "fresh"
+  },
+  "workflowKeywordTriggerEnabled": false,
   "statusLine": {
     "type": "command",
     "command": "bash ~/.claude/statusline-command.sh"
   },
   "enabledPlugins": {
-    "serena@claude-plugins-official": false,
-    "context7@claude-plugins-official": true,
-    "code-review@claude-plugins-official": false,
-    "playwright@claude-plugins-official": true,
-    "learning-output-style@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": false,
-    "code-simplifier@claude-plugins-official": true,
-    "superpowers@claude-plugins-official": true,
-    "kotlin-agent-skills@Kotlin": true,
-    "remember@claude-plugins-official": true,
-    "frontend-design@claude-plugins-official": true,
     "claude-md-management@claude-plugins-official": true,
+    "code-simplifier@claude-plugins-official": true,
+    "context7@claude-plugins-official": true,
+    "frontend-design@claude-plugins-official": true,
+    "kotlin-agent-skills@Kotlin": true,
+    "kotlin-lsp@claude-plugins-official": true,
     "linear@claude-plugins-official": true,
-    "github@claude-plugins-official": false,
-    "kotlin-lsp@claude-plugins-official": true
+    "playwright@claude-plugins-official": true,
+    "superpowers@claude-plugins-official": true,
+    "humanize-korean@im-not-ai": true,
+    "jdtls-lsp@claude-plugins-official": true,
+    "cloudflare@cloudflare": true,
+    "ui-ux-pro-max@ui-ux-pro-max-skill": true,
+    "superdesign@claude-plugins-official": true,
+    "drawio@drawio": true,
+    "whiteboard@devfast": true,
+    "pdf-viewer@synced": false,
+    "operations@synced": false,
+    "human-resources@synced": false,
+    "design@synced": false,
+    "engineering@synced": false,
+    "productivity@synced": false,
+    "legal@synced": false,
+    "product-management@synced": false,
+    "small-business@synced": false,
+    "bio-research@synced": false,
+    "sales@synced": false,
+    "finance@synced": false,
+    "customer-support@synced": false,
+    "enterprise-search@synced": false,
+    "marketing@synced": false,
+    "data@synced": false,
+    "plugin-dev@anthropic-plugin-directory": true,
+    "hookify@anthropic-plugin-directory": true,
+    "mattpocock-skills@claude-plugins-official": true,
+    "mcp-server-dev@anthropic-plugin-directory": true,
+    "agent-sdk-dev@anthropic-plugin-directory": true,
+    "coderabbit@anthropic-plugin-directory": true,
+    "career-desk@anthropic-plugin-directory": true
   },
   "extraKnownMarketplaces": {
     "Kotlin": {
@@ -293,6 +480,49 @@
         "source": "github",
         "repo": "Kotlin/kotlin-agent-skills"
       }
+    },
+    "im-not-ai": {
+      "source": {
+        "source": "github",
+        "repo": "epoko77-ai/im-not-ai"
+      }
+    },
+    "cloudflare": {
+      "source": {
+        "source": "github",
+        "repo": "cloudflare/skills"
+      }
+    },
+    "ui-ux-pro-max-skill": {
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
+      }
+    },
+    "drawio": {
+      "source": {
+        "source": "github",
+        "repo": "jgraph/drawio-mcp"
+      }
+    },
+    "devfast": {
+      "source": {
+        "source": "github",
+        "repo": "devdotfast/whiteboard"
+      }
+    }
+  },
+  "outputStyle": "Diagrammatic",
+  "sandbox": {
+    "enabled": true,
+    "network": {
+      "allowedDomains": [
+        "glaw.scourt.go.kr",
+        "kpub.knia.or.kr",
+        "open.law.go.kr",
+        "pub.insure.or.kr",
+        "www.fss.or.kr"
+      ]
     }
   },
   "spinnerVerbs": {
@@ -320,27 +550,73 @@
       "연결고리 찾는 중"
     ]
   },
-  "attribution": {
-    "commit": "",
-    "pr": "",
-    "sessionUrl": false
-  },
   "alwaysThinkingEnabled": false,
   "effortLevel": "medium",
-  "autoCompactWindow": 300000,
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "advisorModel": "opus",
+  "awaySummaryEnabled": false,
+  "pluginConfigs": {
+    "cc-plugin-agents-md@builtin": {
+      "options": {
+        "instructionFiles": "claude-md-and-agents-md"
+      }
+    }
+  },
   "autoUpdatesChannel": "stable",
   "minimumVersion": "2.1.63",
+  "tui": "fullscreen",
   "voice": {
     "enabled": true,
     "mode": "hold"
   },
+  "timeFormat": "auto",
+  "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
+  "theme": "auto",
+  "editorMode": "normal",
   "verbose": false,
   "preferredNotifChannel": "ghostty",
   "fileCheckpointingEnabled": false,
-  "remoteControlAtStartup": false,
+  "terminalProgressBarEnabled": true,
+  "remoteControlAtStartup": true,
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": false,
-  "voiceEnabled": true,
-  "model": "claude-fable-5[1m]"
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(rm -rf deploy/prod/*)",
+      "Bash(terraform destroy:*)"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: PUBLIC - chan99k/dotfiles (confirmed via gh). Pushing there publishes. Check a repo's visibility with gh before pushing elsewhere",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: default branch differs per repo (dotfiles uses chan99k). Pushing a default branch and merging are the user's to do",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
+      "**Source control**: chan99k/* GitHub repos checked out under ~/workspace",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment (hyphen/underscore/dot-delimited)",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: personal operations (Jira C9K, Obsidian vault, job applications) and development across repos under ~/workspace (dotfiles, infra K3s cluster, blog, side projects)",
+      "**Org-specific CLIs**: None configured",
+      "Editing, committing and pushing a work branch in repos under ~/workspace is ordinary development activity"
+    ]
+  },
+  "voiceEnabled": true
 }
