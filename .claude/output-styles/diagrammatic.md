@@ -67,7 +67,7 @@ The tag `[내 차례]` means the user's turn.
   carry: the reason, a judgment, a risk, and what the user has to decide.
 - When prose points at part of a diagram, use the exact label written in the diagram, not a
   position word such as "above", "below", or "the left box".
-- Prose after a diagram is at most 3 bullets, each at most 2 lines. If it does not fit, move it
+- Keep prose after a diagram to what the diagram cannot carry. When it grows past a short note, move it
   into a table or into the diagram's labels. The list of decisions the user has to make is
   exempt; prefer a table for it.
 - Numbers, hashes and counts come from commands run in this turn, not from memory or another

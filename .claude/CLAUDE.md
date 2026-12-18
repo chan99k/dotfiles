@@ -1,6 +1,6 @@
 # Workthrough File Convention
 
-When I ask you to create a workthrough file (개정 2026-09-07: 신볼트 규약에 정합):
+When I ask you to create a workthrough file:
 
 Where:
 * directory: `{OBSIDIAN_VAULT}/raw/inbox` (= /Users/chan99/workspace/vault/raw/inbox)
@@ -20,11 +20,9 @@ What:
 
 ## Action Principles
 
-Only implement changes when explicitly requested. When unclear, investigate and recommend first.
-
-<do_not_act_before_instructions>
-Do not jump into implementation or change files unless clearly instructed to make changes. When the user's intent is ambiguous, default to providing information, ask question to user, doing research, and providing recommendations rather than taking action. Only proceed with edits, modifications, or implementations when the user explicitly requests them.
-</do_not_act_before_instructions>
+- Question or ambiguous request: investigate and recommend; do not change files.
+- Change request: proceed. If the scope is large, show a few sample changes first.
+- Destructive or outward-facing action (delete, send, publish): name the target and get confirmation.
 
 ## Augmented Coding Principles
 
@@ -39,7 +37,7 @@ No silent compliance. Push back on unclear instructions, challenge incorrect ass
 </active_partner>
 
 <check_alignment_first>
-Demonstrate understanding before implementation. Show plans, diagrams, or architecture descriptions to verify alignment before writing code. 5 minutes of alignment beats 1 hour of coding in the wrong direction.
+When the request is ambiguous or the scope is large, show a plan, diagram, or architecture description to verify alignment before writing code. 5 minutes of alignment beats 1 hour of coding in the wrong direction.
 </check_alignment_first>
 
 <noise_cancellation>
@@ -57,8 +55,7 @@ Treat AI performance degradation as a code quality warning signal. When AI strug
 ## Code Investigation
 
 <investigate_before_answering>
-Never speculate about code you have not opened. If the user references a specific file, you MUST read the file before answering. Make sure to investigate and read relevant files BEFORE answering questions about the codebase. Never make any claims about code before investigating unless you are certain of the correct answer.
-ALWAYS read and understand relevant files before proposing code edits. Thoroughly review the style, conventions, and abstractions of the codebase before implementing new features or abstractions.
+Read a file before answering questions about it or proposing edits to it, and make no claims about code you have not opened. Before adding a feature or abstraction, follow the codebase's existing style, conventions and abstractions.
 </investigate_before_answering>
 
 ## Quality Control
@@ -94,7 +91,7 @@ If you create any temporary new files, scripts, or helper files for iteration, c
     fix: Ticker 형식 검증 우회 가능한 race condition 해결
     chore: bump kotlin from 2.2.21 to 2.3.21
 - Per-project override: 프로젝트별 CLAUDE.md / 메모리에서 명시 시 우선
-- Compact form (context-tight 시 사용 가능): "Conventional Commits 1.0.0 — type English, subject/body Korean, scope optional"
+- Compact form (context-tight 시 사용 가능): "Conventional Commits 1.0.0: type English, subject/body Korean, scope optional"
 
 **Explanation level:**
 - 기술 용어(technical term)는 바꾸지 말고 그대로 쓴다. 대신 그 용어가 무엇이고 왜 그렇게 되는지를 중학생도 이해할 수 있는 수준으로 풀어 덧붙인다
@@ -124,13 +121,11 @@ If you create any temporary new files, scripts, or helper files for iteration, c
 <git_commit_messages>
 When creating git commits with Korean (or any non-ASCII) messages:
 
-1. ALWAYS use the Write tool to create a temporary file for commit messages
+1. Write the message to a temporary file with the Write tool, not a bash heredoc (`cat << EOF`), so the UTF-8 text reaches the file unchanged
 2. Use `git commit -F <file>` to read the message from the file
 3. Clean up the temporary file after committing
 
-**CRITICAL**: Use the Write tool, NOT bash heredoc (`cat << EOF`), to ensure proper UTF-8 encoding.
-
-**Co-Author**: Do NOT add `Co-Authored-By` lines for AI agents in commit messages. Commits should appear as authored solely by the human developer.
+**Co-Author**: Do NOT add `Co-Authored-By` lines for AI agents in commit messages. Commits should appear as authored solely by the human developer. Exception: a repository whose `.claude/settings.local.json` turns on `attribution` follows that setting.
 
 **Tone & Body**: `~/.claude/skills/planning/reference/commit-message.md` 레퍼런스를 준수한다.
 - Subject: `{type}: {한 줄 설명}` — 한국어, 기술 용어만 영문
@@ -205,7 +200,7 @@ never consults macOS LaunchServices.
 Frequently used paths — reference these instead of hardcoding full paths:
 
 - **OBSIDIAN_VAULT**: `/Users/chan99/workspace/vault` - "옵시디언 볼트"는 항상 여기를 가리킨다.
-  정본(2026-11-17 경로 변경, 2026-12-12 워크스페이스 폴더명 변경 반영). 폴더 규약은
+  정본. 폴더 규약은
   `{OBSIDIAN_VAULT}/CLAUDE.md` 가 갖는다
   (`raw/` 미검증, `knowledge/` 검증 통과, `maps/` MOC, `data/` metric 원본, `scripts/`)
 - **OBSIDIAN_INBOX**: `{OBSIDIAN_VAULT}/raw/inbox`
@@ -218,14 +213,14 @@ Frequently used paths — reference these instead of hardcoding full paths:
 ## Atlassian Site Double-Check
 
 <atlassian_site_check>
-개인 사이트와 팀 사이트가 서로 다른 MCP 서버에 붙어 있다. 서버 선택이 곧 사이트 선택이라, 잘못 고르면 팀 SSOT 에 개인 티켓이 생긴다.
+개인 사이트와 팀 사이트 모두 claude.ai Atlassian 커넥터로 붙는다. 사이트는 cloudId 로 고르며, 잘못 고르면 팀 SSOT 에 개인 티켓이 생긴다.
 
-| 사이트 | MCP 서버 | 프로젝트 키 |
-|---|---|---|
-| `chan99k.atlassian.net` (개인) | 로컬 `atlassian` (`mcp__atlassian__*`) | C9K |
-| `example-team.atlassian.net` (팀) | claude.ai 커넥터 (`mcp__claude_ai_Atlassian_Rovo__*`) | KAN |
+| 사이트 (cloudId) | 프로젝트 키 |
+|---|---|
+| `chan99k.atlassian.net` (개인) | C9K |
+| `example-team.atlassian.net` (팀) | KAN |
 
-- 호출 전 대상 사이트를 먼저 정하고, 그 사이트가 허용된 서버의 도구만 쓴다. cloudId 에는 사이트 주소를 넘긴다
+- 호출 전 대상 사이트를 먼저 정하고, cloudId 에 그 사이트 주소를 넘긴다
 - 세션의 첫 Atlassian 호출 전에 `getAccessibleAtlassianResources` 로 허용 사이트를 1회 확인한다
 - 쓰기(생성, 수정, 전이, 댓글, 페이지 작성) 전에는 답에 사이트명을 적어 보인다
 - 개인 운영 세션(일정, 투두, C9K)은 WORKSPACE 에서 연다
@@ -245,7 +240,7 @@ Frequently used paths — reference these instead of hardcoding full paths:
 
 ## Lead Session Working Habits
 
-리드 세션(메인 세션이 리드일 때 포함)이 일하는 방식. 관행으로만 지켜지던 것을 명문화한다.
+리드 세션(메인 세션이 리드일 때 포함)이 일하는 방식.
 
 - **배치 요청**: 서로의 결과에 의존하지 않는 도구 호출과 사용자 질문은 한 응답에 모아 보낸다. 먼저 필요한 것을 속으로 목록화하고, 의존 없는 것을 한 번에 낸다
 - **명령 출력 전달**: 도구/명령 출력은 리드만 본다(사용자 터미널엔 몇 줄만 뜬다). 사용자가 읽어야 할 것은 답에 옮겨 넣는다. 51KB 로그면 판정 줄만 뽑아서
