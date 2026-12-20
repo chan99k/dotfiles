@@ -29,8 +29,8 @@ brew bundle dump --force
 # Install packages from Brewfile
 brew bundle install
 
-# Check which packages are not in Brewfile
-brew bundle cleanup --force
+# List packages that are not in Brewfile (lists only, removes nothing)
+brew bundle cleanup
 ```
 
 ## Architecture and Structure
@@ -59,7 +59,6 @@ brew bundle cleanup --force
 - `.config/` - XDG-compliant application configurations
 - `.claude/` - Claude AI assistant configurations and agents
 - `.serena/` - Serena language server configurations
-- `Library/` - macOS application support files
 
 ### Key Features
 

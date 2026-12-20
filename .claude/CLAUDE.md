@@ -250,14 +250,3 @@ Frequently used paths — reference these instead of hardcoding full paths:
 <large_scale_changes>
 - Document procedures for repeatable tasks for future reuse
 </large_scale_changes>
-
-<!--
-## gstack / graphify / deep-dive-doc skill 트리거 섹션 제거 (2026-05-18 zero-base)
-
-본 섹션은 ~/.claude/skills/ 에 해당 skill 이 존재할 때 자동 트리거 지시 용도였으나,
-zero-base 초기화로 모든 skill 제거 → 트리거 broken.
-
-웹 브라우징은 WebFetch / WebSearch / Playwright MCP 직접 사용.
-graphify 는 2026-10-16 완전 제거 (CLI, 전역 git hook, 스킬, 운영 정책 섹션, graphify-out 산출물).
-deep-dive-doc 워크플로우는 필요 시 dotfiles/.claude/skills-backup/260518/deep-dive-doc/ 에서 복원.
--->

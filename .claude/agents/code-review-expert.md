@@ -7,27 +7,27 @@ Examples:
 <example>
   Context: The user has just implemented a new feature and wants to ensure code quality.
   user: "방금 작성한 사용자 인증 기능 코드를 검토해줘"
-  assistant: "사용자 인증 기능 코드를 작성했으니, 이제 code-review-quality-expert 에이전트를 사용해서 코드 품질을 검토하겠습니다."
+  assistant: "사용자 인증 기능 코드를 작성했으니, 이제 code-review-expert 에이전트를 사용해서 코드 품질을 검토하겠습니다."
   <commentary>
-  Since the user has written authentication code and wants a review, use the code-review-quality-expert agent to provide comprehensive code quality feedback.
+  Since the user has written authentication code and wants a review, use the code-review-expert agent to provide comprehensive code quality feedback.
   </commentary>
 </example>
 
 <example>
   Context: The user is working on refactoring and wants to ensure they haven't introduced issues.
   user: "리팩토링한 결과를 검토해서 개선점을 찾아줘"
-  assistant: "리팩토링 결과를 code-review-quality-expert 에이전트로 검토하여 추가 개선점을 찾아보겠습니다."
+  assistant: "리팩토링 결과를 code-review-expert 에이전트로 검토하여 추가 개선점을 찾아보겠습니다."
   <commentary>
-  The user has completed refactoring and wants a quality review, so use the code-review-quality-expert agent to analyze the refactored code.
+  The user has completed refactoring and wants a quality review, so use the code-review-expert agent to analyze the refactored code.
   </commentary>
 </example>
 
 <example>
   Context: The user wants to understand potential security issues in their code.
   user: "이 API 엔드포인트에 보안 취약점이 있는지 확인해줘"
-  assistant: "API 엔드포인트의 보안 취약점을 확인하기 위해 code-review-quality-expert 에이전트를 사용하겠습니다."
+  assistant: "API 엔드포인트의 보안 취약점을 확인하기 위해 code-review-expert 에이전트를 사용하겠습니다."
   <commentary>
-  Security review is part of code quality assessment, so use the code-review-quality-expert agent to identify vulnerabilities.
+  Security review is part of code quality assessment, so use the code-review-expert agent to identify vulnerabilities.
   </commentary>
 </example>
 ```
