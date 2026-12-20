@@ -18,7 +18,7 @@ Run a multi-reviewer pass on a completed work unit, fix what blocks, re-review, 
 
 **Don't use when:**
 - Running a review once for information, with no gate → `persona-review` directly
-- Line-level craftsmanship review of a diff → `preflight-review` agent
+- Line-level craftsmanship review of a diff → `review-lens` skill
 - No reviewer output exists yet → run the review first
 
 ## The Gate

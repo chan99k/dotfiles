@@ -42,7 +42,7 @@ Each agent enforces its own axes and the shared severity tags (`[중단]`/`[강�
 - Task has a single correct answer (syntax fix, config change)
 - User wants competing implementations → `competing-agents`
 - User wants a single deep-dive review → just ask directly
-- User wants line-level code craftsmanship review → `preflight-review` agent (this panel reviews at the strategic/product altitude — market, architecture, product experience — not code lines)
+- User wants line-level code craftsmanship review → `review-lens` skill (this panel reviews at the strategic/product altitude — market, architecture, product experience — not code lines)
 
 ## Process
 
