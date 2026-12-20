@@ -370,8 +370,6 @@ PostgreSQL/Redis/MSA 시리즈 운영 중 발견한 실패 모드 → 사전 차
 | `mastery-courses/databases/mysql-mastery/` | (강의 미상) | 00-02 docs + phase 0~6 + `_fact-check/` |
 | `mastery-courses/data-engineering/airflow-mastery/` | (강의 미상) | 00-02 docs + phase 0~6 + `_fact-check/` |
 | `mastery-courses/observability/distributed-tracing-mastery/` | (강의 미상) | 00-02 docs + phase 0~4 + `_fact-check/` |
-| `architecture/nats-mastery/` *(미이동)* | (강의 미상) | scaffold (00-overview만 완료, phase 미작성) |
-| `spring/mastery/` *(작업 중)* | (강의 미상) | scaffold (00-overview 작성 중) |
 
 **참조 템플릿 선택 가이드**:
 - 자료 흡수형 학습 (책·docs·논문 다수 흡수) → **postgresql-mastery** (digests/ 패턴 완성형)
@@ -381,8 +379,6 @@ PostgreSQL/Redis/MSA 시리즈 운영 중 발견한 실패 모드 → 사전 차
 ## 관련 Skill
 
 - `/deep-dive-doc`: 학부~석사 수준 심층 탐구 시리즈 작성 (강의 input 없이 도메인 입력)
-- `/usage-pattern-analyzer`: 패턴 분석 (이 skill의 메타 사용 패턴 추적)
-- `/graphify`: 작성 완료 후 지식 그래프 빌드
 
 ## 사용자 보고 형식
 

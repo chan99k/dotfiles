@@ -41,37 +41,26 @@ ghostty --log-level=debug
 
 # Test specific features
 ghostty --window-decoration=false
-ghostty --theme="Gruvbox Dark Hard"
+ghostty --theme="Catppuccin Mocha"
 ```
 
 ## Configuration Architecture
 
 ### Current Configuration Highlights
 
-- **Font**: Google Sans Code, 16pt with cursor block style
-- **Theme**: Gruvbox Dark Hard with custom background opacity (0.95)
-- **Keybindings**: tmux-style prefix keys using `cmd+s` as leader
-- **Window**: Padding balanced, no decorations, hidden titlebar on macOS
-- **Shell Integration**: Enabled with cursor and title features
+- **Font**: JetBrains Mono, 13pt, block cursor (Google Sans Code, Sarasa Term K, Noto Sans CJK KR are commented-out alternatives)
+- **Theme**: Catppuccin Mocha with background opacity 0.93
+- **Keybindings**: one custom bind, `ctrl+grave_accent>r` reloads config; everything else is Ghostty defaults
+- **Window**: Padding balanced, native decoration on, `macos-titlebar-style = tabs`
+- **Shell Integration**: `no-cursor, sudo, no-title` (Ghostty cursor and title handling is off)
 - **Mouse**: Hidden while typing, 2x scroll multiplier
 
 ### Key Configuration Patterns
 
-1. **Leader Key System**: Uses `cmd+s>` prefix for terminal management
-   - `cmd+s>r` - Reload config
-   - `cmd+s>x` - Close surface
-   - `cmd+s>n` - New window
-   - `cmd+s>c` - New tab
+1. **Leader Key System**: `ctrl+grave_accent>` prefix (only `r` = reload config is bound)
 
-2. **Split Management**: Comprehensive split navigation and resizing
-   - `cmd+d` - New split right
-   - `cmd+shift+d` - New split down
-   - `cmd+alt+arrow` - Navigate splits
-   - `cmd+ctrl+arrow` - Resize splits
-
-3. **Tab Management**: Full tab lifecycle support
-   - Tab creation, navigation, and closing
-   - Physical number key bindings for direct tab access
+2. **Splits and tabs**: not set in `config`; Ghostty's default keybinds apply.
+   Check them with `ghostty +list-keybinds --default`
 
 ### Stow Integration
 
@@ -89,7 +78,7 @@ When modifying Ghostty configuration:
 
 1. Edit files in the dotfiles repository
 2. Test changes immediately (Ghostty auto-reloads on config changes)
-3. Use `cmd+shift+comma` to reload configuration manually if needed
+3. Use `ctrl+grave_accent>r` (or the default `cmd+shift+comma`) to reload configuration manually if needed
 4. Validate syntax with `ghostty --validate` if experiencing issues
 5. Commit changes to dotfiles repository
 
@@ -97,7 +86,7 @@ When modifying Ghostty configuration:
 
 - Configuration uses macOS-specific features (titlebar styles, Option key handling)
 - Some keybindings may conflict with system shortcuts on different platforms
-- Font dependencies: Requires Google Sans Code font installation
+- Font dependencies: Requires JetBrains Mono font installation
 - Background opacity requires compositing window manager support
 - Shell integration works best with zsh/bash and requires proper shell setup
 
@@ -105,10 +94,10 @@ When modifying Ghostty configuration:
 
 ### Common Issues
 
-1. **Font not found**: Install Google Sans Code or change `font-family` setting
+1. **Font not found**: Install JetBrains Mono or change `font-family` setting
 2. **Keybindings not working**: Check for conflicts with system shortcuts
 3. **Theme not loading**: Verify theme name with `ghostty +list-themes`
-4. **Config not reloading**: Use manual reload with `cmd+shift+comma`
+4. **Config not reloading**: Use manual reload with `ctrl+grave_accent>r`
 
 ### Debug Steps
 
