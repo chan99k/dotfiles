@@ -14,3 +14,14 @@ export ZENNOTES_VAULT="$HOME/workspace/vault"
 
 # archify 의 visual-check 가 쓸 Chromium 기반 browser (Chrome 대신 ego lite)
 export ARCHIFY_CHROME="/Applications/ego lite.app/Contents/MacOS/ego lite"
+
+# brew 가 zsh 를 올리면 옛 버전 폴더를 가리키는 FPATH 를 물려받은 셸은 compinit 등을 못 찾는다
+# 그때만 지금 있는 함수 폴더를 뒤에 붙인다. opt 경로는 업그레이드 후에도 그대로다
+() {
+  local -a found=($^fpath/compinit(N))
+  (( $#found )) && return
+  local dir
+  for dir in /usr/share/zsh/$ZSH_VERSION/functions /opt/homebrew/opt/zsh/share/zsh/functions; do
+    [[ -r $dir/compinit ]] && fpath+=($dir) && return
+  done
+}
