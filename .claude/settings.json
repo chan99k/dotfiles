@@ -269,8 +269,15 @@
       "Bash(truncate:*)"
     ],
     "ask": [
-      "Bash(git push:*)",
-      "Bash(gh pr create:*)"
+      "Bash(gh pr merge:*)",
+      "Bash(git push * main)",
+      "Bash(git push * master)",
+      "Bash(git push * chan99k)",
+      "Bash(git push * --delete *)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)",
+      "Bash(git stash drop:*)",
+      "Bash(git stash clear:*)"
     ],
     "defaultMode": "auto",
     "additionalDirectories": []
