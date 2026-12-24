@@ -1,0 +1,25 @@
+# agent-review 는 이 workflow(test)가 성공한 뒤에 돈다
+name: test
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # 추적 중인 shell script 의 문법만 본다. shebang 이 zsh 면 ubuntu 에 zsh 가 없어 건너뛴다
+      - name: shell syntax
+        run: |
+          fail=0
+          while IFS= read -r -d '' f; do
+            head -n 1 "$f" | grep -q zsh && continue
+            case "$(head -n 1 "$f")" in
+              *'#!'*'/sh'*|*'env sh'*) sh -n "$f" || fail=1 ;;
+              *) bash -n "$f" || fail=1 ;;
+            esac
+          done < <(git ls-files -z '*.sh')
+          exit $fail
