@@ -1,0 +1,12 @@
+# 등록 레포의 .github/workflows/agent-pr.yml. chan99k/workflows 의 main 을 호출한다
+name: agent-pr
+on:
+  push:
+    branches: ['claude/**']
+permissions:
+  contents: read
+jobs:
+  call:
+    uses: chan99k/workflows/.github/workflows/agent-pr.yml@main
+    secrets:
+      GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
