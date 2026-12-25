@@ -2,6 +2,7 @@
 name: agent-merged
 on:
   push:
+    branches: [chan99k]
 permissions:
   contents: read
 jobs:
