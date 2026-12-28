@@ -137,7 +137,7 @@ nvm install --lts && nvm alias default 'lts/*'
 jenv add /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
 jenv add /opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 jenv add /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home
-jenv add /opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home   # 버전 고정 없는 최신 JDK
+jenv add /opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home   # Brewfile 의 openjdk. 지금은 27, 새 버전이 나오면 따라 올라간다
 
 # GitHub CLI 로그인 (.gitconfig 가 git 인증을 gh 에 맡긴다)
 gh auth login
