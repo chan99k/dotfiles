@@ -21,14 +21,14 @@ $DOTFILES/README.md               (홈에 링크하지 않음: .stow-local-ignor
 | 터미널 | Ghostty (글꼴 JetBrains Mono) | `.config/ghostty/` |
 | 터미널 멀티플렉서 | herdr | `.claude/hooks/herdr-*.sh` |
 | 에디터 | Neovim (LazyVim 기반), Vim, IdeaVim | `.config/nvim/`, `.vimrc`, `.ideavimrc` |
-| 파일 탐색 | yazi, lsd | `.config/yazi/`, `.config/lsd/` |
+| 파일 탐색 | yazi | `.config/yazi/` |
 | Git | git, delta, lazygit, gh, 전역 훅(gitleaks) | `.gitconfig`, `.config/git/`, `.config/lazygit/` |
 | 단축키 | 단축키 대장과 겹침 검사, Raycast script command | `.config/keymap/`, `.local/bin/keys-check.py`, `.config/raycast-scripts/` |
-| AI 도구 | Claude Code 설정, agent, skill, hook / Goose | `.claude/`, `.config/goose/` |
+| AI 도구 | Claude Code 설정, agent, skill, hook | `.claude/` |
 | JetBrains | Live Template, keymap | `jetbrains/`, `.config/keymap/intellij/` |
 | 패키지 | Homebrew | `Brewfile` |
 
-설정은 남아 있지만 지금 설치하지 않은 것: yabai, SketchyBar, borders (`.config/yabai/`, `.config/sketchybar/`, `.config/borders/`).
+설정은 남아 있지만 지금 설치하지 않은 것: yabai, SketchyBar, borders, lsd, Goose (`.config/yabai/`, `.config/sketchybar/`, `.config/borders/`, `.config/lsd/`, `.config/goose/`).
 
 ### 셸에서 쓰는 주요 함수
 
@@ -98,6 +98,8 @@ brew bundle --file=~/workspace/infra/dotfiles/Brewfile
 
 Brewfile 에 없는 앱은 따로 설치한다: Raycast, JetBrains Toolbox, OrbStack, ego lite, Dia, JetBrains Mono 글꼴(`brew install --cask font-jetbrains-mono`).
 
+Homebrew 6 부터 공식이 아닌 tap 의 패키지는 신뢰(trust)해야 설치된다. `untrusted` 오류로 멈추면 Brewfile 에서 해당 이름을 확인한 뒤 `brew trust --formula <이름>` (앱은 `--cask`) 을 실행하고 `brew bundle` 을 다시 돌린다.
+
 ### 5. Oh-My-Zsh 와 플러그인
 
 ```bash
@@ -134,7 +136,8 @@ nvm install --lts && nvm alias default 'lts/*'
 # Java: Homebrew JDK 를 jenv 에 등록
 jenv add /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
 jenv add /opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
-jenv add /opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home
+jenv add /opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home
+jenv add /opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home   # Brewfile 의 openjdk. 지금은 27, 새 버전이 나오면 따라 올라간다
 
 # GitHub CLI 로그인 (.gitconfig 가 git 인증을 gh 에 맡긴다)
 gh auth login
